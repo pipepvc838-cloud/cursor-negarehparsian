@@ -1,0 +1,89 @@
+/*
+ * Global Enfold child-theme refinements.
+ * Header and navigation rules live in assets/css/negareh-navigation.css.
+ */
+.breadcrumb .trail-before {
+	display: none;
+}
+
+.np-contact-simple {
+	max-inline-size: 72rem;
+	margin-inline: auto;
+	padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.np-contact-simple__intro {
+	max-inline-size: 46rem;
+	margin-block-end: clamp(2rem, 5vw, 4rem);
+}
+
+.np-contact-simple__intro h2 {
+	margin: 0 0 1rem;
+	font-size: clamp(2rem, 5vw, 4rem);
+	line-height: 1.15;
+}
+
+.np-contact-simple__intro p,
+.np-contact-simple__card p {
+	color: #4a4141;
+	font-size: 1rem;
+	line-height: 1.8;
+}
+
+.np-contact-simple__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-block-start: 1px solid #e8e1e1;
+}
+
+.np-contact-simple__card {
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border-block-end: 1px solid #e8e1e1;
+}
+
+.np-contact-simple__card:nth-child(odd) {
+	border-inline-end: 1px solid #e8e1e1;
+}
+
+.np-contact-simple__card h3 {
+	margin: 0 0 1rem;
+	font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.np-contact-simple__links {
+	display: grid;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.np-contact-simple a {
+	color: #920d12;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.np-contact-simple a:hover {
+	color: #b4161d;
+}
+
+.np-contact-simple a:focus-visible {
+	outline: 3px solid rgba(146, 13, 18, 0.3);
+	outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+	.np-contact-simple__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.np-contact-simple__card {
+		padding-inline: 0;
+	}
+
+	.np-contact-simple__card:nth-child(odd) {
+		border-inline-end: 0;
+	}
+}
+

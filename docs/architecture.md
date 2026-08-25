@@ -36,6 +36,8 @@
 | Concern | Owner |
 |---|---|
 | Page/content rendering | WordPress + Enfold Child |
+| Desktop header (990px and up) | Enfold |
+| Mobile header + burger menu (below 990px) | Enfold Child (`inc/mobile-header.php`) |
 | Multilingual routing/translation relations | WPML |
 | Title/meta/canonical/robots/sitemap/schema | Rank Math |
 | Visible breadcrumbs | Enfold |
