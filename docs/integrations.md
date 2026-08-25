@@ -59,7 +59,13 @@ Do not create duplicate SEO output. Manual JSON-LD is legacy until ownership is 
 
 ## Google Search Console
 
-Connected, read-only. Use for indexing and query/page performance evidence.
+Read-only Search Console API via project MCP `google-search-console`.
+
+Credential file (gitignored; was not inside the Windows zip):
+- template: `.cursor/secrets/google-search-console.example.json`
+- live key: `.cursor/secrets/google-search-console.json`
+
+Wire-up: `.cursor/mcp.json` sets `GSC_SERVICE_ACCOUNT_KEY_FILE` and `GOOGLE_APPLICATION_CREDENTIALS` to that JSON. Add the service account email as a user on the GSC property. Use for indexing and query/page performance evidence.
 
 ## Cloudflare
 

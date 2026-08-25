@@ -6,6 +6,8 @@
 .cursor/secrets/.env.baminu
 .cursor/secrets/.env.local.*.bak
 .cursor/secrets/*.local
+.cursor/secrets/*.json
+!.cursor/secrets/*.example.json
 .env
 .env.local
 .env.*.local
