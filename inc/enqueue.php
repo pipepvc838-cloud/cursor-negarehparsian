@@ -23,3 +23,19 @@ function negareh_enqueue_navigation_assets() {
 	wp_enqueue_script( 'negareh-navigation', $uri . '/assets/js/negareh-navigation.js', array(), negareh_asset_version( $dir . '/assets/js/negareh-navigation.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'negareh_enqueue_navigation_assets', 31 );
+
+/**
+ * Keep the mobile navigation script out of deferred/delayed JS bundles.
+ *
+ * LiteSpeed combines and delays scripts until the first interaction, which
+ * swallowed the first tap on the menu button. This script is small and only
+ * wires the header, so it loads on its own.
+ */
+function negareh_navigation_script_tag( $tag, $handle ) {
+	if ( 'negareh-navigation' !== $handle ) {
+		return $tag;
+	}
+
+	return str_replace( '<script ', '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
+}
+add_filter( 'script_loader_tag', 'negareh_navigation_script_tag', 10, 2 );

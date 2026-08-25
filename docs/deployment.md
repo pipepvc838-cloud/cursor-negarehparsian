@@ -83,6 +83,10 @@ Browser → Cloudflare → QUIC.cloud → LiteSpeed → Memcached → WordPress
 
 Prefer targeted invalidation. Do not purge every layer by default.
 
+Theme deploys that change markup need a LiteSpeed purge before verification, otherwise cached HTML hides the change while `filemtime` asset versions look correct.
+
+LiteSpeed combines and delays JS until the first interaction, which swallows the first tap on interactive controls. Scripts that must run before any interaction are excluded per handle in `inc/enqueue.php` with `data-no-optimize` / `data-no-defer`.
+
 ## Cloudflare / Infrastructure
 
 DNS, WAF, SSL/TLS, cache rules, redirects, Workers, and origin-related changes require explicit approval and a rollback value/version.

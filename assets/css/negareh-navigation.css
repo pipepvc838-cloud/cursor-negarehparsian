@@ -342,6 +342,9 @@
 		padding: 6px 20px calc(28px + env(safe-area-inset-bottom, 0px));
 		overscroll-behavior: contain;
 		-webkit-overflow-scrolling: touch;
+		/* Fade items out as they pass under the bar. */
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+		mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
 	}
 
 	.np-nav__list,
