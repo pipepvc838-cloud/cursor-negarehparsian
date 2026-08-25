@@ -1,24 +1,9 @@
-/* Global Enfold child-theme refinements. */
+/*
+ * Global Enfold child-theme refinements.
+ * Header and navigation rules live in assets/css/negareh-navigation.css.
+ */
 .breadcrumb .trail-before {
 	display: none;
-}
-
-/*
- * Transparent desktop headers are fixed and therefore leave normal flow.
- * Reserve the same 92px header height before inner-page title bars and keep
- * the home-page burgundy field behind the glassy header.
- */
-@media (min-width: 768px) {
-	#top:not(.home) #main {
-		padding-block-start: 62px !important;
-		background-image: linear-gradient(
-			to bottom,
-			#310507 0,
-			#310507 62px,
-			transparent 62px
-		);
-		background-repeat: no-repeat;
-	}
 }
 
 .np-contact-simple {
@@ -99,13 +84,6 @@
 
 	.np-contact-simple__card:nth-child(odd) {
 		border-inline-end: 0;
-	}
-
-	#top.home .av-burger-menu-main > a,
-	#top.home .np-mobile-languages a {
-		border: 1px solid rgba(146, 13, 18, 0.16) !important;
-		border-radius: 8px !important;
-		background: rgba(255, 255, 255, 0.64) !important;
 	}
 }
 

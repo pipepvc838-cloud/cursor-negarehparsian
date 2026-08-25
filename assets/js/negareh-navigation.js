@@ -1,125 +1,161 @@
+/*
+ * Mobile navigation behaviour for the header rendered by inc/mobile-header.php.
+ *
+ * The markup already ships closed and complete, so this only wires state:
+ * open/close, submenu accordion, scroll appearance and focus handling. The
+ * breakpoint matches assets/css/negareh-navigation.css.
+ */
 (() => {
-  'use strict';
+	'use strict';
 
-  const mobile = window.matchMedia('(max-width: 767px)');
-  if (!mobile.matches) return;
+	const nav = document.querySelector('[data-np-nav]');
+	if (!nav) return;
 
-  const language = document.documentElement.lang.slice(0, 2);
-  const labels = {
-    language: language === 'fa' ? 'انتخاب زبان' : language === 'de' ? 'Sprachauswahl' : 'Choose language',
-    menuOpen: language === 'fa' ? 'باز کردن منو' : language === 'de' ? 'Menü öffnen' : 'Open menu',
-    menuClose: language === 'fa' ? 'بستن منو' : language === 'de' ? 'Menü schließen' : 'Close menu',
-    submenuOpen: (name) => language === 'fa' ? `باز کردن زیرمنوی ${name}` : language === 'de' ? `Untermenü ${name} öffnen` : `Open ${name} submenu`,
-    submenuClose: (name) => language === 'fa' ? `بستن زیرمنوی ${name}` : language === 'de' ? `Untermenü ${name} schließen` : `Close ${name} submenu`,
-  };
+	const burger = nav.querySelector('.np-nav__burger');
+	const panel = nav.querySelector('.np-nav__panel');
+	const scroll = nav.querySelector('.np-nav__scroll');
+	const burgerLabel = nav.querySelector('[data-np-burger-label]');
+	if (!burger || !panel) return;
 
-  const closeItem = (item, restoreFocus = false) => {
-    const toggle = item.querySelector(':scope > .np-submenu-toggle');
-    item.classList.remove('np-submenu-open');
-    if (!toggle) return;
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', labels.submenuOpen(toggle.dataset.npLabel || ''));
-    if (restoreFocus) toggle.focus();
-  };
+	const desktop = window.matchMedia('(min-width: 990px)');
 
-  const setupMenu = (menu) => {
-    if (menu.dataset.npAccordion === 'true') return;
-    menu.dataset.npAccordion = 'true';
+	// Closed submenus are visibility:hidden, so they stay out of this list.
+	const focusableSelector = [
+		'.np-nav__list > .np-nav__item > a[href]',
+		'.np-nav__list > .np-nav__item > button',
+		'.np-nav__item.is-open .np-nav__submenu a[href]',
+		'.np-nav__search input',
+		'.np-nav__search button',
+	].join(', ');
 
-    [...menu.children].forEach((item, index) => {
-      const submenu = item.querySelector(':scope > .sub-menu');
-      const link = item.querySelector(':scope > a');
-      if (!submenu || !link) return;
+	let isOpen = false;
+	let restoreScroll = 0;
 
-      const label = link.textContent.trim();
-      submenu.id ||= `np-mobile-submenu-${index + 1}`;
-      item.classList.add('np-has-submenu');
+	const lockDocument = () => {
+		restoreScroll = window.scrollY || document.documentElement.scrollTop || 0;
+		document.documentElement.classList.add('np-nav-locked');
+		document.body.style.position = 'fixed';
+		document.body.style.top = `-${restoreScroll}px`;
+		document.body.style.left = '0';
+		document.body.style.right = '0';
+	};
 
-      const oldToggle = item.querySelector(':scope > .np-submenu-toggle');
-      if (oldToggle) oldToggle.remove();
+	const unlockDocument = () => {
+		document.documentElement.classList.remove('np-nav-locked');
+		['position', 'top', 'left', 'right'].forEach((property) => document.body.style.removeProperty(property));
+		window.scrollTo(0, restoreScroll);
+	};
 
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'np-submenu-toggle';
-      toggle.dataset.npLabel = label;
-      toggle.setAttribute('aria-controls', submenu.id);
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', labels.submenuOpen(label));
+	const setOpen = (next) => {
+		if (next === isOpen) return;
+		isOpen = next;
 
-      toggle.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        const willOpen = !item.classList.contains('np-submenu-open');
-        [...menu.children].filter((other) => other !== item).forEach((other) => closeItem(other));
-        item.classList.toggle('np-submenu-open', willOpen);
-        toggle.setAttribute('aria-expanded', String(willOpen));
-        toggle.setAttribute('aria-label', willOpen ? labels.submenuClose(label) : labels.submenuOpen(label));
-      }, true);
+		nav.classList.toggle('is-open', isOpen);
+		burger.setAttribute('aria-expanded', String(isOpen));
 
-      item.insertBefore(toggle, submenu);
-    });
+		const label = burger.dataset[isOpen ? 'npClose' : 'npOpen'];
+		if (label) {
+			burger.setAttribute('aria-label', label);
+			if (burgerLabel) burgerLabel.textContent = label;
+		}
 
-    menu.addEventListener('click', (event) => {
-      const link = event.target.closest('li.np-has-submenu > a');
-      if (!link || !menu.contains(link)) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      window.location.assign(link.href);
-    }, true);
+		if (isOpen) {
+			panel.removeAttribute('inert');
+			panel.setAttribute('aria-hidden', 'false');
+			lockDocument();
+			requestAnimationFrame(() => {
+				const first = panel.querySelector('.np-nav__link');
+				if (first) first.focus({ preventScroll: true });
+			});
+			return;
+		}
 
-    menu.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const openItem = menu.querySelector(':scope > .np-submenu-open');
-      if (!openItem) return;
-      event.preventDefault();
-      closeItem(openItem, true);
-    });
-  };
+		panel.setAttribute('inert', '');
+		panel.setAttribute('aria-hidden', 'true');
+		if (scroll) scroll.scrollTop = 0;
+		unlockDocument();
+		burger.focus({ preventScroll: true });
+	};
 
-  const setupLanguages = () => {
-    const header = document.querySelector('#header_main .inner-container');
-    if (!header || header.querySelector('.np-mobile-languages')) return;
-    const links = [...document.querySelectorAll('#avia-menu > .wpml-ls-menu-item > a')];
-    if (links.length < 2) return;
+	burger.addEventListener('click', () => setOpen(!isOpen));
 
-    const nav = document.createElement('nav');
-    nav.className = 'np-mobile-languages';
-    nav.setAttribute('aria-label', labels.language);
-    links.slice(0, 2).forEach((link) => {
-      const copy = link.cloneNode(true);
-      copy.removeAttribute('tabindex');
-      copy.querySelectorAll('.avia-bullet,.avia-menu-fx').forEach((node) => node.remove());
-      nav.append(copy);
-    });
-    header.append(nav);
-  };
+	// Single-open accordion, so a long submenu never buries the rest of the menu.
+	panel.addEventListener('click', (event) => {
+		const toggle = event.target.closest('.np-nav__toggle');
 
-  const enhance = (root = document) => {
-    root.querySelectorAll?.('.av-burger-overlay .wpml-ls-menu-item').forEach((item) => item.remove());
-    const menu = root.matches?.('#av-burger-menu-ul') ? root : root.querySelector?.('#av-burger-menu-ul');
-    if (menu) setupMenu(menu);
-  };
+		if (toggle) {
+			const item = toggle.closest('.np-nav__item');
+			if (!item) return;
 
-  const syncMenuButton = () => {
-    const hamburger = document.querySelector('.av-hamburger');
-    const button = document.querySelector('.av-burger-menu-main > a');
-    if (!hamburger || !button) return;
-    const open = hamburger.classList.contains('is-active');
-    button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? labels.menuClose : labels.menuOpen);
-  };
+			const willOpen = !item.classList.contains('is-open');
 
-  setupLanguages();
-  enhance();
+			panel.querySelectorAll('.np-nav__item.is-open').forEach((other) => {
+				if (other === item) return;
+				other.classList.remove('is-open');
+				const otherToggle = other.querySelector('.np-nav__toggle');
+				if (!otherToggle) return;
+				otherToggle.setAttribute('aria-expanded', 'false');
+				if (otherToggle.dataset.npExpand) otherToggle.setAttribute('aria-label', otherToggle.dataset.npExpand);
+			});
 
-  const observer = new MutationObserver((records) => {
-    records.forEach((record) => record.addedNodes.forEach((node) => {
-      if (node.nodeType === Node.ELEMENT_NODE) enhance(node);
-    }));
-    syncMenuButton();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-  syncMenuButton();
-  window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+			item.classList.toggle('is-open', willOpen);
+			toggle.setAttribute('aria-expanded', String(willOpen));
+
+			const label = toggle.dataset[willOpen ? 'npCollapse' : 'npExpand'];
+			if (label) toggle.setAttribute('aria-label', label);
+			return;
+		}
+
+		if (event.target.closest('a[href]')) setOpen(false);
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (!isOpen) return;
+
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			setOpen(false);
+			return;
+		}
+
+		if (event.key !== 'Tab') return;
+
+		const focusable = [burger, ...panel.querySelectorAll(focusableSelector)];
+		if (!focusable.length) return;
+
+		const first = focusable[0];
+		const last = focusable[focusable.length - 1];
+
+		if (event.shiftKey && document.activeElement === first) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && document.activeElement === last) {
+			event.preventDefault();
+			first.focus();
+		}
+	});
+
+	// Floating chips over the hero, flat glass bar once the page scrolls.
+	let ticking = false;
+	const syncScrollState = () => {
+		ticking = false;
+		if (desktop.matches) return;
+		nav.classList.toggle('is-solid', (window.scrollY || 0) > 6);
+	};
+
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (isOpen || ticking) return;
+			ticking = true;
+			requestAnimationFrame(syncScrollState);
+		},
+		{ passive: true },
+	);
+
+	desktop.addEventListener('change', (event) => {
+		if (event.matches) setOpen(false);
+	});
+
+	syncScrollState();
 })();
-
