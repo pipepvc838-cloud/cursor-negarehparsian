@@ -315,16 +315,16 @@
 		inset-block-start: 46px;
 	}
 
-	/* Watermark of the header logo, purely decorative. */
+	/* Watermark of the header logo, purely decorative. Centred rather than
+	 * bottom-anchored, because the search form now sits at the panel's foot. */
 	.np-nav__panel::after {
 		position: absolute;
-		inset-block-end: 4%;
-		inset-inline: 0;
+		inset: 0;
 		width: 78vw;
 		max-width: 20rem;
 		height: 40vw;
 		max-height: 11rem;
-		margin-inline: auto;
+		margin: auto;
 		background-image: var(--np-nav-logo, none);
 		background-position: center;
 		background-repeat: no-repeat;
@@ -344,8 +344,10 @@
 	.np-nav__scroll {
 		position: relative;
 		z-index: 1;
+		display: flex;
 		overflow-y: auto;
 		height: 100%;
+		flex-direction: column;
 		padding: 6px 20px calc(28px + env(safe-area-inset-bottom, 0px));
 		overscroll-behavior: contain;
 		-webkit-overflow-scrolling: touch;
@@ -480,10 +482,19 @@
 	}
 
 	/* --------------------------------------------------------------- search */
+	/* The menu keeps its natural height so the panel scrolls rather than squashes. */
+	.np-nav__menu {
+		flex: none;
+		margin-block-end: 22px;
+	}
+
 	.np-nav__search {
 		display: flex;
 		align-items: center;
-		margin-block-start: 22px;
+		/* Spare height goes above the search, so a short menu still fills the panel
+		 * and a long one pushes the search down instead of shrinking it. */
+		margin-block-start: auto;
+		flex: none;
 		padding: 5px 5px 5px 16px;
 		border: 1px solid rgba(255, 255, 255, 0.18);
 		border-radius: 999px;

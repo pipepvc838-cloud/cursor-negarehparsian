@@ -51,6 +51,22 @@
 		window.scrollTo(0, restoreScroll);
 	};
 
+	const collapse = (item) => {
+		item.classList.remove('is-open');
+
+		const toggle = item.querySelector('.np-nav__toggle');
+		if (!toggle) return;
+
+		toggle.setAttribute('aria-expanded', 'false');
+		if (toggle.dataset.npExpand) toggle.setAttribute('aria-label', toggle.dataset.npExpand);
+	};
+
+	const collapseAll = (except) => {
+		panel.querySelectorAll('.np-nav__item.is-open').forEach((item) => {
+			if (item !== except) collapse(item);
+		});
+	};
+
 	const setOpen = (next) => {
 		if (next === isOpen) return;
 		isOpen = next;
@@ -77,6 +93,8 @@
 
 		panel.setAttribute('inert', '');
 		panel.setAttribute('aria-hidden', 'true');
+		// Reopening lands on the same view every time.
+		collapseAll();
 		if (scroll) scroll.scrollTop = 0;
 		unlockDocument();
 		burger.focus({ preventScroll: true });
@@ -94,14 +112,7 @@
 
 			const willOpen = !item.classList.contains('is-open');
 
-			panel.querySelectorAll('.np-nav__item.is-open').forEach((other) => {
-				if (other === item) return;
-				other.classList.remove('is-open');
-				const otherToggle = other.querySelector('.np-nav__toggle');
-				if (!otherToggle) return;
-				otherToggle.setAttribute('aria-expanded', 'false');
-				if (otherToggle.dataset.npExpand) otherToggle.setAttribute('aria-label', otherToggle.dataset.npExpand);
-			});
+			collapseAll(item);
 
 			item.classList.toggle('is-open', willOpen);
 			toggle.setAttribute('aria-expanded', String(willOpen));
