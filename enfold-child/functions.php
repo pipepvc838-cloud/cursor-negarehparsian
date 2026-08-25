@@ -10,3 +10,4 @@ require_once get_stylesheet_directory() . '/inc/home-performance.php';
 require_once get_stylesheet_directory() . '/inc/section-hubs.php';
 require_once get_stylesheet_directory() . '/inc/global-header.php';
 require_once get_stylesheet_directory() . '/inc/mobile-header.php';
+require_once get_stylesheet_directory() . '/inc/seo-enhancements.php';
