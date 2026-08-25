@@ -1,0 +1,301 @@
+/* Negareh Parsian global header and mobile navigation. */
+
+@media (min-width: 768px) {
+  #top:not(.home) #main {
+    padding-block-start: 62px !important;
+    background-image: linear-gradient(to bottom, #310507 0 62px, transparent 62px);
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 767px) {
+  html.html_header_sticky #top #header.av_header_sticky {
+    position: fixed !important;
+    inset: 0 0 auto !important;
+    width: 100%;
+    height: 72px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: none;
+    z-index: 1000;
+  }
+
+  html.html_header_sticky #top.admin-bar #header.av_header_sticky {
+    top: 46px !important;
+  }
+
+  html.responsive #top #header_main {
+    height: 72px !important;
+    border: 0 !important;
+    border-block-end: 1px solid rgba(146, 13, 18, 0.14) !important;
+    background: transparent !important;
+  }
+
+  html.responsive #top #header .header_bg {
+    background: transparent !important;
+    opacity: 0 !important;
+  }
+
+  html.responsive #top #header_main .av-logo-container,
+  html.responsive #top #header_main .inner-container {
+    width: 100% !important;
+    height: 72px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+  }
+
+  html.responsive #top #header_main .inner-container {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) 126px;
+    grid-template-rows: 72px;
+    gap: 12px;
+    align-items: center;
+    direction: ltr;
+  }
+
+  html.responsive #top #header_main .main_menu {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+  }
+
+  html.responsive #top #header_main .avia-menu,
+  html.responsive #top #header_main #avia-menu {
+    position: static !important;
+    width: 44px;
+    height: 44px;
+  }
+
+  html.responsive #top #header_main .logo {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 3;
+    grid-row: 1;
+    width: 126px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  html.responsive #top #header_main .logo a,
+  html.responsive #top #header_main .logo img,
+  html.responsive #top #header_main .logo svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 44px !important;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+  }
+
+  #top .np-mobile-languages {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    direction: ltr;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    transform: none !important;
+    z-index: 2;
+  }
+
+  #top .np-mobile-languages a,
+  #top .av-burger-menu-main > a {
+    display: grid;
+    width: 44px;
+    height: 44px !important;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(146, 13, 18, 0.18) !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: none !important;
+  }
+
+  #top .np-mobile-languages img {
+    display: block;
+    width: 23px;
+    height: 17px;
+    border-radius: 2px;
+    object-fit: cover;
+  }
+
+  html.responsive #top .av-burger-menu-main {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  #top .av-hamburger,
+  #top .av-hamburger-box {
+    position: absolute !important;
+    inset: 50% auto auto 50% !important;
+    display: block;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #top .av-hamburger {
+    width: 44px;
+    height: 44px;
+  }
+
+  #top .av-hamburger-box {
+    width: 22px;
+    height: 16px;
+  }
+
+  #top .av-hamburger-inner,
+  #top .av-hamburger-inner::before,
+  #top .av-hamburger-inner::after {
+    width: 22px;
+    height: 2px;
+    background-color: #450609;
+  }
+
+  html.av-burger-overlay-active #top .av-hamburger-inner,
+  html.av-burger-overlay-active #top .av-hamburger-inner::before,
+  html.av-burger-overlay-active #top .av-hamburger-inner::after {
+    background-color: #fff !important;
+  }
+
+  #top #menu-item-search,
+  #top #avia-menu > .wpml-ls-menu-item,
+  #top .av-burger-overlay .wpml-ls-menu-item {
+    display: none !important;
+  }
+
+  html.responsive #top #main {
+    padding-block-start: 72px !important;
+  }
+
+  #top .av-burger-overlay-bg,
+  #top .av-burger-overlay-scroll {
+    background: rgba(49, 5, 7, 0.98) !important;
+  }
+
+  #top .av-burger-overlay,
+  #top .av-burger-overlay-scroll {
+    inset: 0;
+    width: 100%;
+    height: 100svh !important;
+  }
+
+  #top .av-burger-overlay-inner {
+    padding: 0 !important;
+  }
+
+  #top #av-burger-menu-ul {
+    padding: 92px 24px 32px !important;
+  }
+
+  #top #av-burger-menu-ul li,
+  #top #av-burger-menu-ul a {
+    border: 0 !important;
+    background: transparent !important;
+    text-align: center !important;
+  }
+
+  #top #av-burger-menu-ul a {
+    min-height: 48px;
+    color: #fff !important;
+    font-size: clamp(1rem, 4.5vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  #top #av-burger-menu-ul > li.np-has-submenu {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+  }
+
+  #top #av-burger-menu-ul > li.np-has-submenu > a {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #top #av-burger-menu-ul .av-submenu-indicator,
+  #top #av-burger-menu-ul .dropdown_available {
+    display: none !important;
+  }
+
+  #top .np-submenu-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  #top .np-submenu-toggle::before {
+    width: 9px;
+    height: 9px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    content: '';
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  #top .np-submenu-open > .np-submenu-toggle::before {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  #top .np-submenu-toggle:focus-visible,
+  #top #av-burger-menu-ul a:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 2px;
+  }
+
+  #top #av-burger-menu-ul > li > .sub-menu {
+    display: none !important;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: 4px 0 14px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+  }
+
+  #top #av-burger-menu-ul > li.np-submenu-open > .sub-menu {
+    display: block !important;
+  }
+
+  #top #av-burger-menu-ul > li > .sub-menu a {
+    min-height: 44px;
+    padding-inline: 16px;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.92rem;
+  }
+
+  html body#top.admin-bar #header.av_header_sticky {
+    inset-block-start: 46px !important;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  #top .np-submenu-toggle::before {
+    transition: none;
+  }
+}
+
