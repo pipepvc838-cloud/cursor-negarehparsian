@@ -3,9 +3,14 @@
  *
  * 990px and up: Enfold's own transparent header, plus the offset inner pages
  * need because that header is fixed.
- * 989px and down: the child-theme mobile header rendered by inc/mobile-header.php.
+ * Below 990px: the child-theme mobile header rendered by inc/mobile-header.php.
  * Enfold's header is removed there so only one header exists per viewport, in
  * every language and on every page.
+ *
+ * The mobile bound is 989.98px rather than 989px: a fractional viewport such as
+ * 989.33px, which browser zoom and some device pixel ratios produce, matches
+ * neither `max-width: 989px` nor `min-width: 990px`, and a page landing in that
+ * gap loses both headers' offset and slides under the fixed bar.
  */
 
 .np-nav {
@@ -20,7 +25,7 @@
 	}
 }
 
-@media (max-width: 989px) {
+@media (max-width: 989.98px) {
 	:root {
 		--np-nav-height: 64px;
 		--np-nav-control: 44px;
@@ -68,8 +73,10 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: var(--np-nav-height);
-		padding: 10px var(--np-nav-inset);
+		/* A fixed height, not min-height: the offset on #main reads the same token,
+		 * so a taller-than-expected child would push content under the bar. */
+		height: var(--np-nav-height);
+		padding-inline: var(--np-nav-inset);
 	}
 
 	.np-nav__bar::before {
@@ -573,7 +580,8 @@
 
 	/* Small phones: keep the centred cluster clear of the burger. */
 	@media (max-width: 359px) {
-		.np-nav {
+		/* On :root, not .np-nav: the content offset on #main reads the same token. */
+		:root {
 			--np-nav-height: 58px;
 			--np-nav-control: 40px;
 			--np-nav-inset: 8px;
@@ -597,7 +605,7 @@
 
 	/* Landscape phones and small tablets: a slightly taller, calmer bar. */
 	@media (min-width: 600px) {
-		.np-nav {
+		:root {
 			--np-nav-height: 72px;
 			--np-nav-control: 48px;
 			--np-nav-inset: 20px;

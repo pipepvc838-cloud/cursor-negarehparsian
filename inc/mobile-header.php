@@ -8,8 +8,9 @@
  * every language and view, so behaviour is defined only by
  * assets/css/negareh-navigation.css and assets/js/negareh-navigation.js.
  *
- * The breakpoint (max-width: 989px) mirrors Enfold's mobile menu breakpoint and
- * is duplicated in negareh-navigation.css. Change both together.
+ * The breakpoint (below 990px) mirrors Enfold's mobile menu breakpoint and is
+ * duplicated in negareh-navigation.css and negareh-navigation.js. Change all
+ * three together.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
