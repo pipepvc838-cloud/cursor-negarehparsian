@@ -1,0 +1,317 @@
+/* Negareh Parsian — editorial header / navigation (Enfold shell). */
+
+:root {
+  --pc-nav-h: 4.5rem;
+  --pc-nav-primary: var(--color-primary, #920d12);
+  --pc-nav-primary-hover: var(--color-primary-hover, #b4161d);
+  --pc-nav-deep: var(--color-primary-deep, #450609);
+  --pc-nav-border: var(--color-border, #e8e1e1);
+  --pc-nav-bg: rgba(255, 255, 255, 0.96);
+}
+
+/* Hide store chrome in the art/academy header. */
+#header .cart_dropdown {
+  display: none !important;
+}
+
+#header {
+  border-bottom: 1px solid var(--pc-nav-border);
+  background: var(--pc-nav-bg) !important;
+  /* Do not use backdrop-filter here: it creates a containing block that
+     collapses Enfold's position:fixed burger overlay to header height. */
+  transition: box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+#header.pc-nav-scrolled {
+  box-shadow: 0 8px 24px rgba(36, 26, 26, 0.06);
+}
+
+#header_main {
+  min-height: var(--pc-nav-h);
+}
+
+#header_main .container,
+#header_main .inner-container {
+  display: flex;
+  align-items: center;
+  min-height: var(--pc-nav-h);
+}
+
+/* Dual logo — force compact size against Enfold img rules */
+#top #header .pc-brand-logo,
+#top #header .logo.pc-brand-logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: auto !important;
+  max-width: max-content !important;
+  height: var(--pc-nav-h) !important;
+  overflow: visible !important;
+}
+
+#top #header .pc-nav-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  max-height: 100% !important;
+}
+
+#top #header .pc-nav-logo-pair {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: clamp(0.55rem, 0.9vw, 0.9rem) !important;
+}
+
+#top #header .pc-nav-logo-pair__img {
+  display: block !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  max-width: 2.75rem !important;
+  max-height: 2.75rem !important;
+  object-fit: contain !important;
+}
+
+/* Main nav links */
+#avia-menu > li > a {
+  color: var(--pc-nav-primary) !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+#avia-menu > li > a:hover,
+#avia-menu > li.current-menu-item > a,
+#avia-menu > li.current_page_item > a {
+  color: var(--pc-nav-primary-hover) !important;
+}
+
+#avia-menu > li > a .avia-menu-fx,
+#avia-menu > li > a .avia-bullet {
+  display: none !important;
+}
+
+#avia-menu > li > a .avia-menu-text {
+  position: relative;
+}
+
+#avia-menu > li > a .avia-menu-text::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0 -2%;
+  bottom: -0.35em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+#avia-menu > li > a:hover .avia-menu-text::after,
+#avia-menu > li.current-menu-item > a .avia-menu-text::after {
+  transform: scaleX(1);
+}
+
+/* Contact CTA */
+#avia-menu > li.pc-nav-cta > a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  margin-inline-start: 0.35rem;
+  padding: 0.45rem 1rem !important;
+  border: 1px solid var(--pc-nav-primary);
+  border-radius: 999px;
+  background: var(--pc-nav-primary);
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#avia-menu > li.pc-nav-cta > a:hover {
+  background: var(--pc-nav-primary-hover);
+  border-color: var(--pc-nav-primary-hover);
+  color: #fff !important;
+}
+
+#avia-menu > li.pc-nav-cta > a .avia-menu-text {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  color: transparent !important;
+}
+
+#avia-menu > li.pc-nav-cta > a .avia-menu-text::before {
+  content: "↗";
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+#avia-menu > li.pc-nav-cta > a .avia-menu-text::after {
+  content: "CONTACT";
+  display: inline;
+  font-size: 0.78rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  position: static;
+  inset: auto;
+  height: auto;
+  background: none;
+  transform: none;
+  color: #fff;
+}
+
+body.pc-lang-de #avia-menu > li.pc-nav-cta > a .avia-menu-text::after {
+  content: "KONTAKT";
+}
+
+body.pc-lang-fa #avia-menu > li.pc-nav-cta > a .avia-menu-text::after {
+  content: "تماس";
+}
+
+body.pc-dir-rtl #avia-menu > li.pc-nav-cta > a .avia-menu-text::before {
+  content: "↖";
+}
+
+/* WPML flags */
+#avia-menu > li.menu-item-language > a {
+  opacity: 0.85;
+}
+
+#avia-menu > li.menu-item-language > a:hover {
+  opacity: 1;
+}
+
+#avia-menu > li.menu-item-language img.wpml-ls-flag {
+  width: 1.15rem;
+  height: auto;
+  border-radius: 2px;
+}
+
+/* Dropdown */
+#avia-menu .sub-menu {
+  border: 1px solid var(--pc-nav-border) !important;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(36, 26, 26, 0.08);
+  background: #fff !important;
+  padding: 0.5rem 0 !important;
+}
+
+#avia-menu .sub-menu a {
+  color: var(--color-heading, #241a1a) !important;
+  font-weight: 400;
+}
+
+#avia-menu .sub-menu a:hover {
+  color: var(--pc-nav-primary) !important;
+  background: var(--color-bg-soft, #f7eeee) !important;
+}
+
+/* Search / burger icons */
+#header .av-burger-menu-main a,
+#header .menu-item-search-dropdown > a {
+  color: var(--pc-nav-primary) !important;
+}
+
+#header .av-hamburger-inner,
+#header .av-hamburger-inner::before,
+#header .av-hamburger-inner::after {
+  background-color: var(--pc-nav-primary) !important;
+}
+
+/* Homepage: float over hero */
+body.pc-home #header {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+body.pc-home #main {
+  padding-top: 0;
+}
+
+/* Mobile / tablet overlay (Enfold side overlay) */
+@media (max-width: 989px) {
+  :root {
+    --pc-nav-h: 4rem;
+  }
+
+  .pc-nav-logo-pair {
+    gap: 0.55rem !important;
+  }
+
+  #top #header .pc-nav-logo-pair__img {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    max-width: 2.25rem !important;
+    max-height: 2.25rem !important;
+  }
+
+  /* Safety: keep burger panel viewport-sized even if a containing block appears. */
+  html.av-burger-overlay-active #top .av-burger-overlay {
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+
+  html.av-burger-overlay-active #top .av-burger-overlay-scroll {
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  html.html_av-overlay-side #top .av-burger-overlay-scroll {
+    background: var(--pc-nav-deep) !important;
+  }
+
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay li a,
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay li .avia-menu-text {
+    color: #fff !important;
+  }
+
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay li.pc-nav-cta > a {
+    display: inline-flex !important;
+    width: auto;
+    margin: 0.75rem 1.25rem;
+    background: #fff;
+    border-color: #fff;
+    color: var(--pc-nav-primary) !important;
+  }
+
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay li.pc-nav-cta > a .avia-menu-text {
+    color: var(--pc-nav-primary) !important;
+  }
+
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay .sub-menu {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html.html_av-overlay-side #top #wrap_all .av-burger-overlay .sub-menu a {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-size: 0.95rem;
+  }
+}
+
+/* Desktop spacing */
+@media (min-width: 990px) {
+  #avia-menu > li > a {
+    padding-inline: 0.85rem !important;
+  }
+
+  #avia-menu > li.pc-nav-cta > a {
+    padding-inline: 1.15rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #avia-menu > li > a,
+  #avia-menu > li > a .avia-menu-text::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,54 @@
+---
+description: Security, secrets, authentication, authorization, API, WordPress, and high-risk operation rules.
+alwaysApply: false
+---
+
+# Security Rules
+
+## Secrets
+
+Never expose, print, commit, log, or embed passwords, API keys/tokens, Application Passwords, cookies, private keys, FTP/DB credentials, or auth headers.
+
+Use least privilege and secure secret storage/environment variables.
+
+## Application Security
+
+For state-changing actions:
+- authenticate
+- authorize/capability-check
+- validate/sanitize input
+- escape output
+- use nonce/CSRF protection where appropriate
+- use prepared SQL
+- restrict uploads/filesystem operations
+- return minimal API data
+
+Nonce is not authorization.
+
+## WordPress / APIs
+
+Do not create unauthenticated write endpoints.
+
+Production REST/WP-CLI/admin mutations require explicit approval. One approval may cover the same continuous task and agreed mutation scope; do not re-prompt per related operation unless scope/risk changes.
+
+Do not weaken HTTPS, certificate validation, auth, WAF, or access controls to make debugging easier.
+
+## Cloudflare / Infrastructure
+
+DNS, WAF/firewall, SSL/TLS, Workers, origin rules, and zone-wide security changes are high-risk. Prefer narrow rules over disabling protections.
+
+## Files / Dependencies
+
+Do not modify core/parent/vendor code. Do not install/update dependencies or plugins on production without explicit approval.
+
+## Incident Discipline
+
+If suspicious behavior appears:
+- preserve evidence/logs
+- identify scope
+- avoid destructive cleanup before understanding impact
+- rotate/revoke credentials only when authorized and necessary
+
+## Core Rule
+
+Use least privilege, protect secrets, and require explicit approval for material production/security mutations.

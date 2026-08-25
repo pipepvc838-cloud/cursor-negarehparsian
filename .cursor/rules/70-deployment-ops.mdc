@@ -1,0 +1,60 @@
+---
+description: Deployment, Git, production operations, cPanel/FTP/WP-CLI, rollback, and Cloudflare operational rules.
+globs:
+  - "**/.github/**"
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.json"
+  - "**/*.sh"
+  - "**/*.ps1"
+  - "**/*.bat"
+  - "**/*.cmd"
+  - "**/.htaccess"
+  - "**/wrangler.toml"
+alwaysApply: false
+---
+
+# Deployment / Operations Rules
+
+## Workflow
+
+Identify environment → inspect current state/diff → validate locally → stage when risk warrants → deploy minimal scope → targeted purge → smoke test.
+
+## Git
+
+Before code completion inspect status/diff.
+
+Do not reset/clean/force-push/rewrite history, discard unrelated work, or commit/push/merge/rebase/tag/release unless explicitly requested.
+
+## Production Files
+
+Prefer project-owned child-theme/modules.
+
+Before the first FTP/cPanel write in a task, confirm the target path/scope and rollback copy/version. That approval covers related writes in the same continuous deployment scope; do not request approval again per file. Ask again only for a changed target/scope, materially higher risk, or destructive action. Do not upload entire directories for small changes.
+
+## WP-CLI / DB
+
+Read-only first.
+
+Production writes, search-replace, imports/restores, bulk operations, users, and updates require explicit approval.
+
+Use dry-run when supported and verify backups for material DB changes.
+
+## Cloudflare / DNS
+
+DNS, WAF, SSL/TLS, cache rules, redirects, Workers, origin, and zone settings require:
+- current-state capture
+- exact resource
+- rollback plan
+- narrow change
+- post-change verification
+
+## Cache
+
+Prefer targeted invalidation. Do not purge all layers reflexively.
+
+## Post-Deploy
+
+Verify affected status/UI/assets/language routes/forms/SEO/cache behavior as relevant.
+
+A successful file/API operation is not sufficient; verify the resulting public behavior.

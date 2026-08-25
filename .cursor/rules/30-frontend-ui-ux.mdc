@@ -1,0 +1,30 @@
+﻿---
+description: Negareh Parsian project-specific frontend UI rules: responsive behavior, RTL/LTR, art-site visual consistency, and implementation boundaries.
+globs:
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.php"
+  - "**/template-parts/**"
+alwaysApply: false
+---
+
+# Frontend UI Rules
+
+Use the global design Skills for creative design, design systems, UX auditing, and rendered visual QA.
+
+Keep this file project-specific.
+
+- Preserve the approved Negareh Parsian visual identity and existing design tokens.
+- Support EN/DE LTR and FA RTL.
+- Use mobile-first, fluid responsive layouts.
+- Prefer semantic HTML and minimal JavaScript.
+- Avoid heavy sliders and animation dependencies unless justified.
+- Preserve intrinsic media dimensions to prevent CLS.
+- Keep Hero/LCP assets lightweight and directly discoverable.
+- Prefer reusable project components over one-off styling.
+- Do not duplicate global design-system or accessibility procedures here.

@@ -1,0 +1,8 @@
+.cursor/secrets/
+.cursor/mcp/negareh-ops/node_modules/
+.cursor/tmp-*
+.playwright-mcp/
+.preview/
+.cursor/rules-backup-*/
+.cursor/skills-backup-*/
+.cursor/skills-backup-clean-*/

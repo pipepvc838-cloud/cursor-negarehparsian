@@ -1,0 +1,19 @@
+﻿---
+description: Negareh Parsian project-specific Core Web Vitals and frontend performance constraints.
+alwaysApply: false
+---
+
+# Performance Rules
+
+Use `core-web-vitals-wordpress` for detailed diagnosis and optimization workflow.
+
+Project constraints:
+
+- Protect LCP, CLS and INP.
+- Keep Hero/LCP images lightweight and immediately discoverable.
+- Avoid unnecessary JavaScript and third-party libraries.
+- Load custom CSS/JS only where required.
+- Prefer local fonts and minimal font weights where practical.
+- Avoid layout shifts from images, embeds, sliders and dynamic content.
+- Do not optimize blindly; measure before changing.
+- After performance changes, verify rendered behavior and network impact.

@@ -1,0 +1,69 @@
+---
+description: WordPress architecture and safe development rules.
+globs:
+  - "**/*.php"
+  - "**/wp-config.php"
+  - "**/wp-content/**"
+alwaysApply: false
+---
+
+# WordPress Rules
+
+## Ownership
+
+Never edit:
+- WordPress core
+- Enfold parent theme
+- third-party plugin source
+
+Prefer project-owned child-theme/modules.
+
+## Implementation Order
+
+Setting/API → hook/filter → existing child module → new module → template part → override only when necessary.
+
+Keep `functions.php` thin.
+
+## PHP / Data Safety
+
+- use WordPress APIs
+- validate/sanitize input
+- escape output by context
+- use capability checks for protected actions
+- use nonces where appropriate; nonce is not authorization
+- use `$wpdb->prepare()` for unavoidable custom SQL
+- avoid broad side effects and fragile string/DOM replacement
+
+## REST / AJAX
+
+- validate parameters
+- enforce permissions
+- return proper structured responses/status
+- never expose secrets
+- production writes require explicit approval
+
+## Assets
+
+Conditionally enqueue page/component assets where practical. Avoid global heavy CSS/JS for isolated features.
+
+## WPML / Rank Math
+
+- preserve language routing/translation relationships
+- avoid hard-coded translated URLs when WPML-aware resolution exists
+- Rank Math owns title/meta/canonical/robots/sitemap/schema
+- do not inject duplicate SEO output
+
+## Debugging / Verification
+
+Use evidence: logs, Query Monitor, browser network/console, actual request/response.
+
+After meaningful changes:
+- PHP syntax check
+- affected page/flow
+- relevant language variants
+- no new warnings/errors
+- browser QA when frontend is involved
+
+## Production
+
+Prefer read-only inspection first. Keep changes narrow, reversible, and verified.
