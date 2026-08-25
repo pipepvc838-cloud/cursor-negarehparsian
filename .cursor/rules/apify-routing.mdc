@@ -1,0 +1,16 @@
+---
+description: Whenever the user mentions Apify, Apify Actors, web scraping with Apify, the Apify Store, the Apify SDK, the Apify CLI, the apify or apify-client packages, or anything at apify.com
+alwaysApply: false
+---
+
+# Apify routing
+
+Use the Apify MCP (`https://mcp.apify.com`) and Apify skills only after choosing the correct product path:
+
+1. Run an existing Actor from the Store → MCP (`search-actors`, `fetch-actor-details`, `call-actor`).
+2. Build or modify an Actor → actor-development skill.
+3. Wrap an existing app as an Actor → actorization skill.
+4. Call Actors from an application → `apify-client` SDK integration skill.
+
+Do not confuse the `apify` SDK package with `apify-client`.
+Do not hard-code `APIFY_TOKEN`.

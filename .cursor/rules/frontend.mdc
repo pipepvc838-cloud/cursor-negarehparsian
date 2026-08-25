@@ -1,0 +1,17 @@
+---
+description: UI, layout, routing, and client-state changes
+globs: "**/*.{tsx,ts,jsx,js,css,html,vue,svelte}"
+alwaysApply: false
+---
+
+# Frontend
+
+When changing UI, layout, styling, routing, client state, or rendered data:
+
+- Exercise the changed flow in the browser the way a user would.
+- A single screenshot is not verification.
+- Check other routes that share the same state or components.
+- Hunt for regressions around the change.
+- Cover empty, error, and flag/route variants when they apply.
+- For layout changes, check desktop and mobile when relevant.
+- If no browser is available, use tests or HTTP checks and say what was not verified.

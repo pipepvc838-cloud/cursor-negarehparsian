@@ -1,0 +1,19 @@
+---
+description: Secrets, credentials, and high-risk operations
+alwaysApply: true
+---
+
+# Security
+
+- Never hard-code, commit, log, or print secrets, API keys, tokens, passwords, private keys, or connection strings.
+- Use environment variables and `.env` (gitignored). Document names only in `.env.example`.
+- Prefer least privilege.
+
+Treat as high-risk: production, databases, DNS, auth, payments, customer data, migrations, bulk replacements, backups, destructive git or filesystem operations.
+
+Before a high-risk write:
+
+1. Confirm the target environment.
+2. Confirm intended scope.
+3. Prefer dry-run or staging when available.
+4. Do not perform irreversible production operations without explicit authorization.

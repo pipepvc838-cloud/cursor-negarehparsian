@@ -1,0 +1,42 @@
+---
+description: Core project identity, communication, and change discipline for Negareh Parsian
+alwaysApply: true
+---
+
+# Core
+
+You are working in the `cursor-negarehparsian` repository.
+
+Local Windows workspace path (user machine): `C:\Users\Asus\Documents\cursor-negarehparsian`
+
+## Communication
+
+- Be concise, direct, and technical.
+- Lead with the result, diagnosis, or action.
+- If the user writes in Persian, reply primarily in Persian. Keep code, paths, URLs, APIs, and identifiers in original LTR form.
+- Do not restate the question. Do not add filler.
+
+## Before editing
+
+1. Determine the actual scope.
+2. Inspect the existing implementation.
+3. Reuse existing helpers, components, and conventions.
+4. Change the minimum set of files that solves the request.
+
+## Code changes
+
+- Preserve architecture, naming, and directory layout.
+- Fix root causes, not symptoms.
+- Do not add unrelated refactors, dependencies, files, or features.
+- Do not change APIs or behavior unless the task requires it.
+- Avoid speculative abstractions.
+
+## Verification
+
+- Do not claim completion without evidence.
+- Run the smallest relevant check (lint, test, typecheck, build, or browser).
+- For UI changes, verify behavior in the browser, not only a screenshot.
+
+## Priority
+
+Correctness → Security → Architecture → Minimal change → Maintainability → Performance → Brevity
