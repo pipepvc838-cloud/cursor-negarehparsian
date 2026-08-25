@@ -1,0 +1,13 @@
+---
+description: Use when working with Supabase, Postgres, Auth, RLS, Edge Functions, or supabase-js
+globs: "**/*.{sql,ts,tsx,js}"
+alwaysApply: false
+---
+
+# Supabase
+
+- Use the Supabase MCP (`https://mcp.supabase.com/mcp`) for live project inspection.
+- Follow RLS, least privilege, and migration discipline.
+- Prefer existing client helpers (`supabase-js`, `@supabase/ssr`) over new wrappers.
+- Never commit service-role keys.
+- For SQL, prefer indexes, constraints, and set-based queries over N+1 patterns.

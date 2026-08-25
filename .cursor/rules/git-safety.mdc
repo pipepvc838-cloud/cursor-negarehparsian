@@ -1,0 +1,13 @@
+---
+description: Git safety and repository workflow
+alwaysApply: true
+---
+
+# Git
+
+- `git status`, `git diff`, `git log`, and `git show` are safe for inspection.
+- Do not use `git reset --hard`, `git clean -f`, force push, or branch deletion unless the user explicitly authorizes it.
+- Do not amend, rebase, merge, tag, or publish unless the task requires it.
+- Never discard unrelated user changes.
+- Inspect the diff before concluding a code-changing task.
+- Do not commit secrets, `.env` files, tokens, or credentials.

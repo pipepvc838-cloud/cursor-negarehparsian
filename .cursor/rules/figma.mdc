@@ -1,0 +1,13 @@
+---
+description: Use when the user mentions Figma, FigJam, Figma Make, Figma Slides, design-to-code, or a figma.com URL
+globs: "**/*.{tsx,ts,jsx,js,css}"
+alwaysApply: false
+---
+
+# Figma
+
+- Use the Figma MCP at `https://mcp.figma.com/mcp`.
+- Load the matching Figma skill before write tools or `get_design_context`.
+- Parse `fileKey` and convert `node-id` from `1-2` to `1:2`.
+- Reuse existing project components and tokens; do not invent a parallel design system.
+- For UI implementation, verify in the browser after coding.

@@ -1,0 +1,29 @@
+---
+description: When and how to use project MCP servers
+alwaysApply: true
+---
+
+# MCP
+
+Project MCP config lives in `.cursor/mcp.json`. Authenticate in Cursor when prompted. Do not put tokens in the repo.
+
+| Server | Use for |
+| --- | --- |
+| `github` | PRs, issues, CI, repository metadata |
+| `figma` | Design-to-code, Code Connect, Figma writes |
+| `playwright` | Browser verification of UI changes |
+| `supabase` | Database, Auth, RLS, Edge Functions |
+| `apify` | Actors, scraping, Apify Store/SDK/CLI |
+| `google-drive` | Drive files and docs as source material |
+| `cloudflare-docs` | Current Cloudflare documentation |
+| `cloudflare-bindings` | KV, R2, D1, Workers bindings |
+| `cloudflare-builds` | Workers Builds status and logs |
+| `cloudflare-observability` | Workers logs and metrics |
+
+## Rules
+
+- Discover a tool schema before calling it.
+- Prefer official MCP tools over guessing APIs.
+- If an MCP namespace needs auth, tell the user to connect it in Cursor; do not invent credentials.
+- Do not use browser automation to bypass a missing MCP unless the user asks.
+- For Apify, route through the Apify workflow/subagent; do not guess between Actor development, actorization, and `apify-client`.

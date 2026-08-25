@@ -1,0 +1,12 @@
+---
+description: Use when working with Cloudflare Workers, Pages, KV, D1, R2, Wrangler, or Workers Builds
+alwaysApply: false
+---
+
+# Cloudflare
+
+- Search `cloudflare-docs` MCP before relying on memorized APIs.
+- Use `cloudflare-bindings` for KV/R2/D1/Workers resources.
+- Use `cloudflare-builds` for Workers Builds, `cloudflare-observability` for logs.
+- Do not mix Dockerfile, image, and snapshot strategies in environment setup without a reason.
+- Never put secrets in `wrangler` config committed to git; use Wrangler secrets.
