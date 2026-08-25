@@ -1,0 +1,192 @@
+/*
+ * Negareh Parsian multilingual typography.
+ * Font files are self-hosted and only downloaded by the browser when used.
+ */
+@font-face {
+  font-family: "NP Inter";
+  src: url("../fonts/inter-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "NP Cormorant";
+  src: url("../fonts/cormorant-garamond-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "NP Cormorant";
+  src: url("../fonts/cormorant-garamond-latin-italic-variable.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "NP Vazirmatn";
+  src: url("../fonts/vazirmatn-arabic-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "NP Estedad";
+  src: url("../fonts/estedad-arabic-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "NP Nastaliq";
+  src: url("../fonts/noto-nastaliq-urdu-fa-home-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020, U+0622, U+0627-0628, U+062A, U+062D, U+062F, U+0631-0635, U+0637-0638, U+0641-0642, U+0645-0648, U+0653, U+067E, U+0686, U+06A9, U+06AF, U+06CC, U+200C;
+}
+
+html[lang^="en"] body,
+html[lang^="de"] body {
+  font-family: "NP Inter", Arial, Helvetica, sans-serif;
+}
+
+html[lang^="en"] body#top :is(h1, h2, h3, h4, h5, h6),
+html[lang^="de"] body#top :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "NP Cormorant", Georgia, serif !important;
+}
+
+html[lang^="fa"] body {
+  font-family: "NP Vazirmatn", Tahoma, Arial, sans-serif;
+}
+
+html[lang^="fa"] body#top :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "NP Estedad", Tahoma, Arial, sans-serif !important;
+}
+
+html[lang] :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+html[lang^="en"] body#top.home :is(.np-hero h1, .np-academy-core h2, .np-masters-intro h2, .ne-master-profile h2, .np-quote blockquote),
+html[lang^="de"] body#top.home :is(.np-hero h1, .np-academy-core h2, .np-masters-intro h2, .ne-master-profile h2, .np-quote blockquote) {
+  font-family: "NP Cormorant", Georgia, serif !important;
+}
+
+html[lang^="fa"] body#top.home :is(.np-hero h1, .np-academy-core h2, .np-masters-intro h2, .ne-master-profile h2, .np-quote blockquote) {
+  font-family: "NP Nastaliq", "NP Estedad", Tahoma, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[lang^="fa"] body#top.home .np-hero h1 {
+  font-size: clamp(3.25rem, 9vw, 7rem) !important;
+  line-height: 1.35 !important;
+}
+
+html[lang^="fa"] body#top.home :is(.np-academy-core h2, .np-masters-intro h2) {
+  line-height: 1.45 !important;
+}
+
+html[lang^="fa"] body#top.home .ne-master-profile h2 {
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1.45 !important;
+}
+
+html[lang^="fa"] body#top.home .np-quote blockquote {
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 767px) {
+  html[lang^="fa"] body#top.home :is(.np-academy-core h2, .np-masters-intro h2) {
+    font-size: clamp(3.1rem, 15vw, 5rem) !important;
+  }
+}
+
+/* Persian homepage: calligraphic metrics and print-register title treatment. */
+html[lang^="fa"] body#top.home .np-hero h1 {
+  margin-block-end: 0 !important;
+}
+
+html[lang^="fa"] body#top.home .np-hero-desc {
+  margin-block-start: clamp(2.25rem, 5vw, 3rem) !important;
+  font-family: "NP Vazirmatn", Tahoma, Arial, sans-serif !important;
+}
+
+html[lang^="fa"] body#top.home :is(.np-ticker-item, .np-ticker-item span, .np-ticker-item b) {
+  font-family: "NP Vazirmatn", Tahoma, Arial, sans-serif !important;
+}
+
+html[lang^="fa"] body#top.home #np-academy-title {
+  position: relative;
+  z-index: 3;
+  max-width: 9ch;
+  margin-inline: auto;
+  padding-block-end: 0.22em;
+  color: var(--np-ink, #241a1a);
+  text-shadow: 0.025em 0.03em 0 rgba(146, 13, 18, 0.14);
+  text-wrap: balance;
+}
+
+html[lang^="fa"] body#top.home #np-academy-title em {
+  color: var(--np-brand, #920d12);
+  font-style: normal;
+  font-weight: inherit;
+}
+
+html[lang^="fa"] body#top.home #np-academy-title::after {
+  position: absolute;
+  right: 50%;
+  bottom: 0;
+  width: clamp(4.5rem, 18vw, 7rem);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--np-brand, #920d12) 16%, var(--np-brand, #920d12) 84%, transparent);
+  content: "";
+  opacity: 0.72;
+  transform: translateX(50%) rotate(-2deg);
+}
+
+html[lang^="fa"] body#top.home .np-academy-core > p:not(.np-eyebrow) {
+  position: relative;
+  z-index: 3;
+  max-width: 34ch;
+  font-family: "NP Vazirmatn", Tahoma, Arial, sans-serif !important;
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  html[lang^="fa"] body#top.home .np-academy {
+    min-height: 0;
+    padding: 76px 24px 72px;
+  }
+
+  html[lang^="fa"] body#top.home .np-academy-core {
+    width: 100%;
+    padding-inline: 8px;
+  }
+
+  html[lang^="fa"] body#top.home #np-academy-title {
+    max-width: 7.8ch;
+    font-size: clamp(3rem, 12vw, 3.55rem) !important;
+    line-height: 1.52 !important;
+  }
+
+  html[lang^="fa"] body#top.home .np-academy-core > p:not(.np-eyebrow) {
+    margin-block-start: 2rem;
+    margin-inline: auto;
+  }
+
+}

@@ -1,0 +1,8 @@
+/*
+ * Global Enfold child-theme refinements.
+ * Header and navigation rules live in assets/css/negareh-navigation.css.
+ * Contact page styles live in assets/css/negareh-contact.css.
+ */
+.breadcrumb .trail-before {
+	display: none;
+}
