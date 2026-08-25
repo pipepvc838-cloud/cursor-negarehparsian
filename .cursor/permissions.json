@@ -1,0 +1,27 @@
+{
+  "autoRun": {
+    "allow_instructions": [
+      "Allow read-only inspection of files, repository structure, project documentation, logs, WordPress configuration, child-theme code, and generated output inside the current workspace.",
+      "Allow code search, symbol lookup, dependency inspection, and targeted repository exploration that does not modify external state.",
+      "Allow read-only Git commands such as git status, git diff, git log, git show, git branch, and git rev-parse.",
+      "Allow local PHP syntax checks, linting, focused tests, local builds, and non-destructive diagnostics.",
+      "Allow local browser/DOM/console/network/responsive/accessibility inspection and screenshots.",
+      "Allow read-only WordPress, WP-CLI, Google Search Console, WordPress REST API, and Cloudflare API inspection.",
+      "Allow WebSearch/WebFetch for official documentation and technical research without remote mutation.",
+      "Allow creation and modification of project-owned source files inside the current workspace when required by the explicit task and not production-facing or destructive."
+    ],
+    "block_instructions": [
+      "Require review before deleting files/directories or modifying files outside the active workspace.",
+      "Require review before modifying WordPress core, Enfold parent-theme, or third-party plugin source.",
+      "Require review before the first production deployment or FTP/cPanel remote mutation in a task. After approval, related writes within the same target and agreed scope may proceed without repeated review; require new review only if target, scope, risk level, or destructive behavior materially changes.",
+      "Require review before changing Rank Math canonical/robots/sitemap/schema/global SEO settings or WPML language URLs/routing/translation relationships on production.",
+      "Require review before changing LiteSpeed/QUIC.cloud sitewide optimization, global cache state, or broad CDN/cache purge.",
+      "Require review before Cloudflare DNS, WAF/firewall, SSL/TLS, redirect, cache rule, Worker, origin, bot/security, or zone-setting mutations.",
+      "Require review before changing cPanel/server/PHP/cron/permissions/ownership configuration.",
+      "Require review before destructive Git operations or commit/push/merge/rebase/tag/release unless explicitly requested.",
+      "Require review before exposing, printing, logging, transmitting, or embedding any secret or credential.",
+      "Require review before disabling security, HTTPS/certificate validation, authentication, or protective infrastructure.",
+      "Require review before any operation that could materially affect negarehparsian.com availability, indexation, multilingual routing, production data, or public content."
+    ]
+  }
+}

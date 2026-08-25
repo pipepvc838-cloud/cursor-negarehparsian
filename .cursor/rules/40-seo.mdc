@@ -1,0 +1,19 @@
+﻿---
+description: Negareh Parsian project-specific SEO ownership and multilingual constraints.
+alwaysApply: false
+---
+
+# SEO Rules
+
+Use global SEO Skills for audits and diagnostic workflows.
+
+Project-specific rules:
+
+- Rank Math owns title, meta, canonical, robots, sitemap and schema.
+- WPML owns language relationships and hreflang behavior.
+- Do not add duplicate manual JSON-LD unless explicitly required.
+- Keep important SEO content server-rendered and crawlable.
+- Preserve one canonical URL per language.
+- Avoid parameter-generated duplicate URLs.
+- Do not change indexing, canonical, sitemap or schema behavior without evidence.
+- Validate live output after SEO-related changes.

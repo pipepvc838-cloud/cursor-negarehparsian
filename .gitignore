@@ -1,0 +1,29 @@
+# Archives — keep source in git, not zip dumps
+*.zip
+
+# Local secrets — never commit
+.cursor/secrets/.env.local
+.cursor/secrets/.env.baminu
+.cursor/secrets/.env.local.*.bak
+.cursor/secrets/*.local
+.cursor/secrets/*.json
+!.cursor/secrets/*.example.json
+.env
+.env.local
+.env.*.local
+
+# MCP dependencies — recreate with npm ci
+.cursor/mcp/negareh-ops/node_modules/
+
+# Local/editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Generated agent/browser QA artifacts
+.playwright-mcp/
+.preview/
+.cursor/tmp-*
+.cursor/rules-backup-*/
+.cursor/skills-backup-*/
+.cursor/skills-backup-clean-*/

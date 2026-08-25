@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "negareh-ops": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.cursor/mcp/negareh-ops/server.mjs"
+      ],
+      "env": {
+        "NODE_NO_WARNINGS": "1"
+      }
+    },
+    "google-search-console": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-google-search-console"],
+      "env": {
+        "GSC_SERVICE_ACCOUNT_KEY_FILE": "${workspaceFolder}/.cursor/secrets/google-search-console.json",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${workspaceFolder}/.cursor/secrets/google-search-console.json"
+      }
+    }
+  }
+}

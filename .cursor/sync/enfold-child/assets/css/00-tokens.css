@@ -1,0 +1,16 @@
+:root {
+  --color-primary: #920d12;
+  --color-primary-hover: #b4161d;
+  --color-primary-dark: #6e090d;
+  --color-primary-deep: #450609;
+  --color-white: #ffffff;
+  --color-bg: #fbf8f7;
+  --color-bg-soft: #f7eeee;
+  --color-heading: #241a1a;
+  --color-body: #4a4141;
+  --color-muted: #756c6c;
+  --color-border: #e8e1e1;
+  --color-footer: #310507;
+  --pc-container: min(100% - clamp(1.25rem, 4vw, 4.5rem), 88rem);
+  --pc-section-y: clamp(3.5rem, 8vw, 6.5rem);
+}

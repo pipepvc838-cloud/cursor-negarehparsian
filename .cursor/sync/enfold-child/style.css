@@ -1,0 +1,11 @@
+/*
+Theme Name: Enfold Child
+Description: Modular, multilingual Child Theme foundation for Enfold.
+Version: 0.1.0
+Author: Project Team
+Text Domain: enfold-child
+Domain Path: /languages
+Template: enfold
+*/
+
+/* Runtime CSS is loaded from assets/css through inc/enqueue.php. */
