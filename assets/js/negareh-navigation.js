@@ -31,6 +31,11 @@
 	let isOpen = false;
 	let restoreScroll = 0;
 
+	// The markup ships without these so the panel degrades to a plain list.
+	panel.setAttribute('aria-hidden', 'true');
+	panel.setAttribute('inert', '');
+	burger.setAttribute('aria-label', burger.dataset.npOpen || '');
+
 	const lockDocument = () => {
 		restoreScroll = window.scrollY || document.documentElement.scrollTop || 0;
 		document.documentElement.classList.add('np-nav-locked');

@@ -20,22 +20,32 @@ function negareh_enqueue_navigation_assets() {
 
 	wp_enqueue_style( 'negareh-site-tweaks', $uri . '/assets/css/negareh-site-tweaks.css', array( 'avia-style' ), negareh_asset_version( $dir . '/assets/css/negareh-site-tweaks.css' ) );
 	wp_enqueue_style( 'negareh-navigation', $uri . '/assets/css/negareh-navigation.css', array( 'avia-style', 'negareh-site-tweaks' ), negareh_asset_version( $dir . '/assets/css/negareh-navigation.css' ) );
-	wp_enqueue_script( 'negareh-navigation', $uri . '/assets/js/negareh-navigation.js', array(), negareh_asset_version( $dir . '/assets/js/negareh-navigation.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'negareh_enqueue_navigation_assets', 31 );
 
 /**
- * Keep the mobile navigation script out of deferred/delayed JS bundles.
+ * Print the mobile navigation script inline.
  *
- * LiteSpeed combines and delays scripts until the first interaction, which
- * swallowed the first tap on the menu button. This script is small and only
- * wires the header, so it loads on its own.
+ * Two LiteSpeed behaviours rule out a normal enqueue here: combined JS is
+ * delayed until the first interaction, which swallowed the first tap on the
+ * menu button, and query strings are stripped from static assets that are then
+ * served with a one-year max-age, so a deployed change would not reach anyone
+ * who already loaded the old file. The script is small, so it travels with the
+ * markup it controls.
  */
-function negareh_navigation_script_tag( $tag, $handle ) {
-	if ( 'negareh-navigation' !== $handle ) {
-		return $tag;
+function negareh_print_navigation_script() {
+	$path = get_stylesheet_directory() . '/assets/js/negareh-navigation.js';
+
+	if ( ! file_exists( $path ) ) {
+		return;
 	}
 
-	return str_replace( '<script ', '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
+	$script = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme asset.
+
+	if ( false === $script ) {
+		return;
+	}
+
+	echo '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false">' . $script . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme asset, not user input.
 }
-add_filter( 'script_loader_tag', 'negareh_navigation_script_tag', 10, 2 );
+add_action( 'wp_footer', 'negareh_print_navigation_script', 20 );

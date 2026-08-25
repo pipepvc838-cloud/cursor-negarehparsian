@@ -232,7 +232,8 @@ function negareh_render_mobile_header() {
 			</div>
 		</header>
 
-		<div class="np-nav__panel" id="np-nav-panel" aria-hidden="true" inert<?php echo $logo ? ' style="--np-nav-logo:url(' . esc_url( $logo ) . ')"' : ''; ?>>
+		<?php // aria-hidden and inert are set by the script, so the panel stays usable if it never runs. ?>
+		<div class="np-nav__panel" id="np-nav-panel"<?php echo $logo ? ' style="--np-nav-logo:url(' . esc_url( $logo ) . ')"' : ''; ?>>
 			<div class="np-nav__scroll">
 				<?php if ( $menu ) : ?>
 					<nav class="np-nav__menu" aria-label="<?php echo esc_attr( $labels['menu'] ); ?>">
@@ -304,6 +305,9 @@ function negareh_render_mobile_header() {
 			</div>
 		</div>
 	</div>
+	<noscript>
+		<style>.np-nav__panel{position:static;padding-block-start:0;visibility:visible;opacity:1;transform:none}.np-nav__burger{display:none}.np-nav__scroll{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}.np-nav__submenu-wrap{grid-template-rows:1fr;visibility:visible}.np-nav__toggle{display:none}.np-nav__bar::before{opacity:1}</style>
+	</noscript>
 	<?php
 }
 add_action( 'wp_body_open', 'negareh_render_mobile_header', 5 );
