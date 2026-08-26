@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Performance Rules
 
-Use `core-web-vitals-wordpress` for detailed diagnosis and optimization workflow.
+Use `.cursor/skills/site-diagnostics` (web-vitals ref) only when diagnosing CWV/performance. Do not load it for unrelated tasks.
 
 Project constraints:
 

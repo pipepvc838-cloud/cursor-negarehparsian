@@ -16,6 +16,8 @@ alwaysApply: false
 
 # Deployment / Operations Rules
 
+Use `.cursor/skills/deploy-release` for deploy/FTP/release QA. Use `.cursor/skills/site-diagnostics` for host/DB/server incidents. Route via `AGENTS.md`.
+
 ## Workflow
 
 Identify environment → inspect current state/diff → validate locally → stage when risk warrants → deploy minimal scope → targeted purge → smoke test.

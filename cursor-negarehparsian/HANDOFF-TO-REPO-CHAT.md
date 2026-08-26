@@ -15,7 +15,7 @@ Path: `C:\Users\Asus\Documents\negarehparsian`
 
 - `AGENTS.md`
 - `.cursor/rules/` (WordPress, UI/UX, SEO, performance, security, deployment)
-- `.cursor/skills/` (content-pillar-cluster, content-editorial, cloudflare-safe-ops, pre-deploy-check, wordpress-api-ops)
+- `.cursor/skills/` — consolidated set (see `AGENTS.md` Skill Router): content-pillar-cluster, content-editorial, search-console-seo, technical-seo, frontend-ui-ux, wordpress-dev, wordpress-api-ops, deploy-release, cloudflare-safe-ops, site-diagnostics
 - `.cursor/mcp.json` + `.cursor/mcp/negareh-ops/` (MCP server + FTP scripts; no `node_modules`)
 - `.cursor/sync/enfold-child/` (child theme sync)
 - `.codex/`

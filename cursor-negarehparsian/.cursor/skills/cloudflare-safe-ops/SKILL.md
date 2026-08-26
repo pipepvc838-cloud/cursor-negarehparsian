@@ -5,6 +5,10 @@ description: Safely inspect and manage Cloudflare using read-first diagnostics, 
 
 # Cloudflare Safe Ops
 
+## Load once
+
+Read this file **once per task**; do not re-read.
+
 ## Use For
 
 DNS, proxy/CDN, SSL/TLS, WAF/firewall, cache rules, redirects, Workers, zone diagnostics, and scoped Cloudflare changes.

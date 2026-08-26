@@ -12,15 +12,14 @@ description: >
 
 # Content Pillar–Cluster
 
-## Load
+## Load once
 
-1. Read this file fully.
-2. Read `docs/seo-baseline.md` for topics/ownership only when planning or auditing.
-3. Load references **only when needed**:
-   - competitor SERP work → `references/competitor-audit.md`
-   - keyword classification → `references/keyword-tiers.md`
-   - brief output shape → `references/brief-template.md`
-4. Do not load `content-editorial` until drafting prose.
+Read this file **once per task**; do not re-read. Read `docs/seo-baseline.md` only when topic ownership is unclear. Load at most the refs needed:
+- competitor SERP → `references/competitor-audit.md`
+- keyword tiers → `references/keyword-tiers.md`
+- brief shape → `references/brief-template.md`
+
+Do not load `content-editorial` until drafting. Absorbs former `keyword-cluster-topical-authority` + `internal-linking-seo`.
 
 ## Scope
 
@@ -37,7 +36,8 @@ Out of scope: final article copy; Rank Math/WPML/FTP mutations (hand off to `wor
 5. **Competitors** — if ranking/gap/SERP asked, follow `references/competitor-audit.md`. Output must serve **our** URLs/briefs, never clone competitor copy.
 6. **Links** — crawlable HTML plan: cluster→pillar, pillar→best clusters, magazine↔masters/courses/artworks; same-language only.
 7. **Briefs** — one brief per new/updated URL via `references/brief-template.md`.
-8. **Handoff** — for writing: `content-editorial`. For publish: `wordpress-api-ops` + Rank Math ownership.
+8. **Roadmap waves** (when asked): W1 existing quick-wins → W2 missing clusters → W3 long-term pillars → W4 high-competition only with differentiation.
+9. **Handoff** — writing: `content-editorial`. Publish: `wordpress-api-ops`. GSC evidence: `search-console-seo`.
 
 ## Core topics (anchor)
 

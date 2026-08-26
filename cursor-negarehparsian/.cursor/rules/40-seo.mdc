@@ -5,7 +5,7 @@ alwaysApply: false
 
 # SEO Rules
 
-Use global SEO Skills for audits and diagnostic workflows.
+Use `.cursor/skills/technical-seo`, `.cursor/skills/search-console-seo`, and content skills via `AGENTS.md` Skill Router. Do not load SEO skills unless the task needs them.
 
 Project-specific rules:
 

@@ -1,70 +1,75 @@
 # Negareh Parsian — Shared Agent Contract
 
-This repository is shared by Cursor and Codex. `AGENTS.md` is the common project-level source of truth. Tool- or agent-specific files must extend it, not duplicate or contradict it.
+Shared by Cursor and Codex. Extend this file; do not duplicate it into long skill catalogs.
 
 ## Project
 
-WordPress multilingual art/education site using Enfold Child, WPML, Rank Math, LiteSpeed Cache, Memcached, Cloudflare, and QUIC.cloud. Current remote development/QA target: `https://baminu.ir`. Future production: `https://negarehparsian.com`.
+WordPress multilingual art/education site: Enfold Child, WPML, Rank Math, LiteSpeed, Memcached, Cloudflare, QUIC.cloud. Targets: `https://baminu.ir` (QA) · `https://negarehparsian.com` (prod).
 
-## Operating Rule
+## Token & load rules (mandatory)
 
-Inspect → Decide → Modify minimally → Verify.
+1. **Route first** — use Skill Router / shortcuts below; do not browse `.cursor/skills/` randomly.
+2. **One primary skill** — load at most **1** `SKILL.md`. Add **1 supporting** only if the user asked two domains or the primary hits a hard blocker in another domain.
+3. **Load once** — if a skill file was already read this task, **do not read it again**.
+4. **Refs on demand** — open `references/*` only when the skill says so; never preload all refs.
+5. **No skill dumps** — do not paste skill bodies into replies or memory stores; path + compliance is enough.
+6. **Docs sparingly** — open only the single `docs/*.md` section needed; prefer skills for procedures.
+7. **Smallest evidence** — summaries over raw dumps; scoped URLs over site-wide crawls.
 
-- Work only from current evidence; do not assume remote/local state.
-- Read only task-relevant files/docs. Do not scan the full repository or load unrelated skills/tools.
-- Preserve existing user/agent changes; inspect relevant `git status`/`git diff` before finishing code changes.
-- Prefer the smallest complete, reversible change; avoid unrelated refactors.
+## Operating rule
 
-## Ownership & Safety
+Inspect → Decide → Modify minimally → Verify. Work from evidence. Preserve unrelated changes. Prefer reversible edits.
 
-- Never modify WordPress core, Enfold parent theme, or third-party plugin source.
-- Custom code belongs in the Enfold Child Theme or other project-owned modules.
-- Keep `functions.php` bootstrap/loader-only; prefer settings/API → hooks/filters → existing module → new module/component → template override only when necessary.
-- WPML owns language routing/translation relations; Rank Math owns title/meta/canonical/robots/sitemap/schema; Enfold owns visible breadcrumbs.
-- Preserve EN/DE LTR and FA RTL behavior. Keep important SEO content server-rendered/crawlable where practical.
-- Protect LCP/CLS/INP; use mobile-first, semantic HTML, minimal JS, conditional assets, intrinsic media dimensions, and local fonts where practical.
-- Never expose, print, log, commit, or embed credentials/secrets.
+## Ownership & safety
 
-## Remote / Production Changes
+- Never edit WP core, Enfold parent, or third-party plugin source. Custom code → child theme / project modules.
+- `functions.php` = loader only. Order: settings/API → hooks → module → template-part → override last.
+- WPML owns languages/hreflang. Rank Math owns title/meta/canonical/robots/sitemap/schema. Enfold owns visible breadcrumbs.
+- Preserve EN/DE LTR and FA RTL. Keep important SEO content crawlable.
+- Protect LCP/CLS/INP; conditional assets; intrinsic media dimensions.
+- Never expose or commit secrets.
 
-Read-only inspection is the default. Any remote write affecting files, WordPress content/settings, DB, SEO, WPML, Cloudflare, caches, users/auth, or public behavior requires explicit user approval plus a rollback path. One approval covers the same continuous task, target environment, and agreed deployment scope; do not ask again for each related FTP/API write or normal verification read. Ask again only if the target, scope, risk level, or destructive nature materially changes. Deploy only the requested scope and verify the public result.
+## Remote writes
 
-## Shared MCP
+Read-only default. Remote file/DB/API/SEO/WPML/Cloudflare/cache/auth/public mutations need explicit task-scoped approval + rollback. After approval, do not re-ask per related tool call in the same scope.
 
-`negareh-ops` is the project MCP for FTP + authenticated WordPress REST operations. Both Cursor and Codex use the same server code and the same local secret file. Read operations are preferred; writes remain approval-gated by this contract, with approval scoped to the task rather than each individual tool call.
+## MCP targets
 
-## Remote target routing
+- `baminu` / `baminu.ir` → `negareh-ops-baminu`
+- `negarehparsian` / `negarehparsian.com` → `negareh-ops-negarehparsian`
+- Verify with `connection_status` before remote writes.
 
-- For `baminu` / `baminu.ir`, use `negareh-ops-baminu`.
-- For `negarehparsian` / `negarehparsian.com`, use `negareh-ops-negarehparsian`.
-- Verify the target with `connection_status` before every remote write.
+## Skill Router
 
-## On-demand Sources
+Skills path: `.cursor/skills/<name>/SKILL.md` (Cursor + Codex shared).
 
-Read only when relevant:
-- `docs/architecture.md` — architecture/ownership
-- `docs/design-system.md` — visual system
-- `docs/seo-baseline.md` — SEO baseline
-- `docs/environments.md` — targets/access
-- `docs/deployment.md` — deploy/rollback
-- `docs/integrations.md` — service ownership/MCP
-
-## Skill Router (Cursor + Codex)
-
-Shared skills live under `.cursor/skills/<name>/SKILL.md`. Both Cursor and Codex must use this table to pick **one primary skill**, then load only that `SKILL.md` (and its `references/` only when the skill says so). Do not load sibling skills unless handing off.
-
-| Task signals (FA/EN) | Load |
+| Signals / prefixes | Primary skill |
 |---|---|
-| pillar/cluster, content map, topical architecture, keyword strategy, زودبازده/دیر بازده/پر رقابت, internal-link plan, Art Magazine planning, competitor SERP/content audit, why competitors rank, content gaps | `.cursor/skills/content-pillar-cluster/SKILL.md` |
-| write/edit post or article, Art Magazine draft, hub/landing copy, rewrite thin content, editorial tone/structure | `.cursor/skills/content-editorial/SKILL.md` |
-| WordPress REST read/write, Application Password ops, content/metadata API | `.cursor/skills/wordpress-api-ops/SKILL.md` |
-| Cloudflare DNS/WAF/cache/SSL/Workers | `.cursor/skills/cloudflare-safe-ops/SKILL.md` |
-| pre-deploy gate before staging/production | `.cursor/skills/pre-deploy-check/SKILL.md` |
+| `SEO:CLUSTER` · pillar/cluster · keyword tiers · زودبازده/دیر بازده/پر رقابت · internal-link plan · competitor content audit | `content-pillar-cluster` |
+| `SEO:WRITE` · write/edit article · Art Magazine · hub copy · thin rewrite | `content-editorial` |
+| `GSC:` · Search Console · CTR/position · quick wins · query opportunities | `search-console-seo` |
+| `SEO:TECH` · canonical/robots/sitemap/index · Rank Math schema/JSON-LD | `technical-seo` |
+| `UI:` · `UI-FIX:` · design/redesign · visual QA · RTL/responsive UI | `frontend-ui-ux` |
+| `WP:` · child theme · hooks · enqueue · PHP modules | `wordpress-dev` |
+| `API:` · WP REST · app-password content/meta ops | `wordpress-api-ops` |
+| `DEPLOY:` · FTP upload · pre-deploy · release QA · rollback | `deploy-release` |
+| `CF:` · Cloudflare DNS/WAF/cache/SSL/Workers | `cloudflare-safe-ops` |
+| `OPS:` · 5xx · cPanel · DB audit · Core Web Vitals · host diagnostics | `site-diagnostics` |
 
-Content pipeline order when multiple apply: `content-pillar-cluster` → `content-editorial` → `wordpress-api-ops` (publish only with approval).
+### Pipelines (sequential; load next only when prior step done)
 
-Rules under `.cursor/rules/` remain Cursor-oriented constraints; Codex still honors ownership/safety in this file and `docs/*`. Do not dump every skill into context.
+- Content: `search-console-seo`? → `content-pillar-cluster` → `content-editorial` → `wordpress-api-ops`
+- Code ship: `wordpress-dev` / `frontend-ui-ux` → `deploy-release`
+- SEO tech: `technical-seo` (+ `search-console-seo` only if GSC evidence required)
+
+### Absorbed (do not recreate)
+
+`keyword-cluster-topical-authority`, `internal-linking-seo`, `wordpress-content-seo`, `wordpress-seo-project-router`, `task-shortcuts`, `search-console-content-opportunities`, `rank-math-schema-audit`, `technical-seo-wordpress`, `frontend-design`, `web-design-guidelines`, `design-system-architect`, `professional-ui-ux-qa`, `wordpress-development`, `wordpress-hooks-architecture`, `wordpress-ftp-deployment`, `wordpress-release-qa`, `pre-deploy-check`, `core-web-vitals-wordpress`, `cpanel-wordpress-diagnostics`, `wp-toolkit-cpanel`, `wordpress-database-audit`, `wordpress-server-diagnostics` → merged into skills above. **Skip WooCommerce** (not in stack).
+
+## Docs (open only if needed)
+
+`docs/architecture.md` · `design-system.md` · `seo-baseline.md` · `environments.md` · `deployment.md` · `integrations.md`
 
 ## Completion
 
-Report briefly: what changed, where, validation performed, and remaining risk/limitation.
+Report: what changed · where · validation · remaining risk. Keep it short.

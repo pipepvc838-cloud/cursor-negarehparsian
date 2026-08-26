@@ -15,7 +15,7 @@ alwaysApply: false
 
 # Frontend UI Rules
 
-Use the global design Skills for creative design, design systems, UX auditing, and rendered visual QA.
+Use `.cursor/skills/frontend-ui-ux` for design, implementation craft, and rendered visual QA (see `AGENTS.md` Skill Router).
 
 Keep this file project-specific.
 

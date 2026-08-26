@@ -12,12 +12,9 @@ description: >
 
 # Content Editorial
 
-## Load
+## Load once
 
-1. Read this file fully.
-2. If no brief exists, run or request `content-pillar-cluster` first (map + brief).
-3. Load `references/voice-and-structure.md` only when drafting/revising prose.
-4. Read `docs/seo-baseline.md` only for ownership/intent conflicts—not as a style guide dump.
+Read this file **once per task**; do not re-read. If no brief exists, hand off to `content-pillar-cluster` first. Load `references/voice-and-structure.md` only when drafting/revising. Absorbs former `wordpress-content-seo` (on-page intent/title/H1/gap).
 
 ## Scope
 

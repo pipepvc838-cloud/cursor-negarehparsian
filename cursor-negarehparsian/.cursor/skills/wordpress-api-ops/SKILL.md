@@ -5,6 +5,10 @@ description: Safely inspect and operate the WordPress REST API with read-first b
 
 # WordPress API Ops
 
+## Load once
+
+Read this file **once per task**; do not re-read.
+
 ## Use For
 
 REST endpoint inspection, authenticated reads/testing, controlled content/metadata operations, integration debugging, Postman workflows, and automation.

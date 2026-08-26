@@ -122,7 +122,7 @@ Connect:
 
 Identify and fix meaningful orphan pages.
 
-Planning/drafting workflows: `.cursor/skills/content-pillar-cluster` then `.cursor/skills/content-editorial` (see `AGENTS.md` Skill Router).
+Planning/drafting: `content-pillar-cluster` → `content-editorial`. Evidence: `search-console-seo`. Tech/schema: `technical-seo`. Router: `AGENTS.md`.
 
 ## Schema
 
