@@ -15,3 +15,29 @@ args = [".cursor/mcp/negareh-ops/server.mjs", "--target=negarehparsian"]
 enabled = true
 startup_timeout_sec = 10
 tool_timeout_sec = 60
+
+# SEO stack — credentials from .cursor/secrets/.env.seo (see .env.seo.example)
+[mcp_servers."google-search-console"]
+command = "node"
+args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "mcp-gsc@latest"]
+enabled = true
+startup_timeout_sec = 45
+tool_timeout_sec = 120
+[mcp_servers."google-search-console".env]
+GOOGLE_GSC_ENABLE_EXTENDED_TOOLS = "true"
+GOOGLE_GSC_ENABLE_WRITES = "false"
+GOOGLE_GSC_PROPERTY = "https://negarehparsian.com/"
+
+[mcp_servers."seo-audit"]
+command = "node"
+args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "mcp-seo-audit@latest"]
+enabled = true
+startup_timeout_sec = 45
+tool_timeout_sec = 180
+
+[mcp_servers."dataforseo"]
+command = "node"
+args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "dataforseo-mcp-server@latest"]
+enabled = true
+startup_timeout_sec = 45
+tool_timeout_sec = 120

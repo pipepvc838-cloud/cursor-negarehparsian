@@ -1,11 +1,14 @@
 # Codex project adapter
 
-`AGENTS.md` is the shared contract + **Skill Router**. Skills live only at `.cursor/skills/<name>/SKILL.md`—do not duplicate under `~/.codex/skills` for this project.
+`AGENTS.md` is the shared contract + **Skill Router**. Skills: `.cursor/skills/<name>/SKILL.md`.
 
 ## Token
 
-Follow AGENTS.md load-once rules: 1 primary skill, refs on demand, never re-read the same `SKILL.md` in a task.
+Load-once: 1 primary skill, refs on demand, never re-read the same `SKILL.md` in a task.
 
 ## MCP
 
-`.codex/config.toml` → same `negareh-ops` as Cursor; secrets from `.cursor/secrets/.env.local` only.
+- Ops: `negareh-ops-baminu` / `negareh-ops-negarehparsian`
+- SEO: `google-search-console`, `seo-audit`, `dataforseo` (env via `.cursor/mcp/bin/run-with-seo-env.mjs` + `.cursor/secrets/.env.seo`)
+
+Secrets never go in this file.

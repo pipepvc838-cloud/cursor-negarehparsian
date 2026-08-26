@@ -4,40 +4,42 @@ description: >
   This skill should be used when the user asks to "build a pillar cluster map",
   "content map", "keyword strategy", "keyword tiers", "quick-win / long-term /
   high-competition", "زودبازده", "دیر بازده", "پر رقابت", "internal link plan",
-  "Art Magazine planning", "topical SEO architecture", "competitor SERP audit",
-  "why competitors rank", "content gaps", or "cluster brief" for Negareh Parsian
-  (EN/FA/DE). Do not use for final article prose (content-editorial) or Rank Math/WP
-  REST writes alone (wordpress-api-ops).
+  "Art Magazine planning", "topical SEO architecture", "content gaps", or
+  "cluster brief" for Negareh Parsian (EN/FA/DE). For competitor SERP/backlink
+  research use competitor-intel first. Do not use for final article prose
+  (content-editorial) or Rank Math/WP REST writes alone (wordpress-api-ops).
 ---
 
 # Content Pillar–Cluster
 
 ## Load once
 
-Read this file **once per task**; do not re-read. Read `docs/seo-baseline.md` only when topic ownership is unclear. Load at most the refs needed:
-- competitor SERP → `references/competitor-audit.md`
+Read this file **once per task**; do not re-read. Read `docs/seo-baseline.md` only when topic ownership is unclear. Read `docs/seo-state/content-map.md` once before inventing pillars.
+Load at most the refs needed:
 - keyword tiers → `references/keyword-tiers.md`
 - brief shape → `references/brief-template.md`
 
-Do not load `content-editorial` until drafting. Absorbs former `keyword-cluster-topical-authority` + `internal-linking-seo`.
+Competitor SERP/backlinks → skill `competitor-intel` (supporting), not a full re-read of legacy `references/competitor-audit.md` unless offline.
+Do not load `content-editorial` until drafting.
 
 ## Scope
 
-In scope: topic map, pillar vs cluster assignment, keyword tiers, cannibalization check, internal-link graph, competitor audit → actionable site plan, publish-ready briefs (outline only).
+In scope: topic map, pillar vs cluster assignment, keyword tiers, cannibalization check, internal-link graph, publish-ready briefs (outline only).
 
-Out of scope: final article copy; Rank Math/WPML/FTP mutations (hand off to `wordpress-api-ops` after approval).
+Out of scope: final article copy; deep competitor API work (`competitor-intel`); Rank Math/WPML/FTP mutations (`wordpress-api-ops`).
 
 ## Workflow
 
 1. **Target** — language(s) EN|FA|DE, site (`negarehparsian.com` / staging), topic or URL set.
-2. **Inventory** — list existing related pages/posts (REST/search or provided URLs). Note orphans and overlapping intent.
+2. **Inventory** — list existing related pages/posts (REST/search or `docs/seo-state/content-map.md`). Note orphans and overlapping intent.
 3. **Map** — one pillar per core intent; clusters support the pillar; no two URLs share the same primary intent.
-4. **Keywords** — classify each primary/secondary term per `references/keyword-tiers.md` (quick-win / long-term / high-competition). Prefer evidence (GSC, SERP, Apify); label assumptions.
-5. **Competitors** — if ranking/gap/SERP asked, follow `references/competitor-audit.md`. Output must serve **our** URLs/briefs, never clone competitor copy.
+4. **Keywords** — classify per `references/keyword-tiers.md`. Prefer GSC + DataForSEO evidence via prior `search-console-seo` / `competitor-intel` outputs; label assumptions (`evidence: weak`).
+5. **Competitors** — if ranking/gap asked and not already done, hand off to `competitor-intel`; ingest its action table into the map/briefs.
 6. **Links** — crawlable HTML plan: cluster→pillar, pillar→best clusters, magazine↔masters/courses/artworks; same-language only.
 7. **Briefs** — one brief per new/updated URL via `references/brief-template.md`.
 8. **Roadmap waves** (when asked): W1 existing quick-wins → W2 missing clusters → W3 long-term pillars → W4 high-competition only with differentiation.
-9. **Handoff** — writing: `content-editorial`. Publish: `wordpress-api-ops`. GSC evidence: `search-console-seo`.
+9. **Persist** — update `docs/seo-state/content-map.md` when the map changes.
+10. **Handoff** — writing: `content-editorial`. Publish: `wordpress-api-ops`. GSC: `search-console-seo`. I18n: `seo-international`.
 
 ## Core topics (anchor)
 

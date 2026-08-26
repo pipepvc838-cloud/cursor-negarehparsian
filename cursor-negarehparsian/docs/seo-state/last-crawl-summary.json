@@ -1,0 +1,261 @@
+{
+  "at": "2026-08-26T15:40:51.000Z",
+  "source": "mcp-seo-audit",
+  "home": {
+    "title": {
+      "text": "Negareh Parsian | Negareh Parsian Academy",
+      "length": 41
+    },
+    "metaDescription": {
+      "text": "Negareh Parsian Academy teaches Persian miniature painting, illumination (Tazhib), and carpet design with master artists in Iran. Explore works, events, and courses.",
+      "length": 165
+    },
+    "canonical": "https://negarehparsian.com/",
+    "metaRobots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "hreflang": [
+      {
+        "hreflang": "en",
+        "href": "https://negarehparsian.com/"
+      },
+      {
+        "hreflang": "fa",
+        "href": "https://negarehparsian.com/fa/"
+      },
+      {
+        "hreflang": "de",
+        "href": "https://negarehparsian.com/de/"
+      },
+      {
+        "hreflang": "x-default",
+        "href": "https://negarehparsian.com/"
+      }
+    ],
+    "httpStatus": 200
+  },
+  "schemaTypes": {
+    "url": "https://negarehparsian.com/",
+    "blockCount": 1,
+    "typesFound": [
+      "Place",
+      "PostalAddress",
+      "EducationalOrganization",
+      "Organization",
+      "ImageObject",
+      "ContactPoint",
+      "WebSite",
+      "SearchAction",
+      "WebPage"
+    ],
+    "parseErrors": [],
+    "validation": [
+      {
+        "type": "Organization",
+        "missingRequired": [],
+        "missingRecommended": [
+          "sameAs"
+        ]
+      },
+      {
+        "type": "WebSite",
+        "missingRequired": [],
+        "missingRecommended": []
+      }
+    ],
+    "validationSummary": "Checked 2 entities: 0 invalid for Google, 1 missing recommended properties only, 1 complete.",
+    "blocks": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Place",
+            "@id": "https://negarehparsian.com/#place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IR"
+            },
+            "name": "Negareh Parsian Academy"
+          },
+          {
+            "@type": [
+              "EducationalOrganization",
+              "Organization"
+            ],
+            "@id": "https://negarehparsian.com/#organization",
+            "name": "Negareh Parsian Academy",
+            "url": "https://negarehparsian.com/",
+            "email": "info@negarehparsian.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IR"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://negarehparsian.com/#logo",
+              "url": "https://negarehparsian.com/wp-content/uploads/2026/08/negarehparsian-header-logo-600.webp",
+              "contentUrl": "https://negarehparsian.com/wp-content/uploads/2026/08/negarehparsian-header-logo-600.webp",
+              "caption": "Negareh Parsian Academy",
+              "inLanguage": "en-US",
+              "width": "600",
+              "height": "600"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+4366493039993",
+                "contactType": "customer support"
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+4366493039993",
+                "contactType": "technical support"
+              }
+            ],
+            "description": "Negareh Parsian and Parseh complexes with more than three decades of successful and effective attendance in the culture and art scene of Iran have tried to create exquisite and superb artworks in the fields of miniature, illuminated manuscript, and carpet design in addition to supporting the enthusiasts and artists during the consecutive years of their activities. These complexes have been able to provide a desirable performance by fostering several skilled artists during these years, and they are flourishing day by day among their professional activities in the culture and art scenes.",
+            "legalName": "negarehparsian",
+            "location": {
+              "@id": "https://negarehparsian.com/#place"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://negarehparsian.com/#website",
+            "url": "https://negarehparsian.com",
+            "name": "Negareh Parsian Academy",
+            "alternateName": "Parseh Academy",
+            "publisher": {
+              "@id": "https://negarehparsian.com/#organization"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://negarehparsian.com/?s={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://negarehparsian.com/wp-content/uploads/2026/08/negareh-parsian-hero-social.jpg",
+            "url": "https://negarehparsian.com/wp-content/uploads/2026/08/negareh-parsian-hero-social.jpg",
+            "width": "1920",
+            "height": "1080",
+            "caption": "Negareh Parsian Academy",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://negarehparsian.com/#webpage",
+            "url": "https://negarehparsian.com/",
+            "name": "Negareh Parsian | Negareh Parsian Academy",
+            "datePublished": "2026-08-08T19:38:49+00:00",
+            "dateModified": "2026-08-25T22:46:26+00:00",
+            "about": {
+              "@id": "https://negarehparsian.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://negarehparsian.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://negarehparsian.com/wp-content/uploads/2026/08/negareh-parsian-hero-social.jpg"
+            },
+            "inLanguage": "en-US"
+          }
+        ]
+      }
+    ]
+  },
+  "robotsSitemaps": [
+    "https://negarehparsian.com/sitemap_index.xml"
+  ],
+  "sitemapSample": {
+    "sitemapUrl": "https://negarehparsian.com/sitemap_index.xml",
+    "status": 200,
+    "isIndex": true,
+    "nestedSitemaps": [
+      "https://negarehparsian.com/page-sitemap.xml",
+      "https://negarehparsian.com/local-sitemap.xml"
+    ],
+    "urlCount": 0,
+    "sample": []
+  },
+  "crawl": {
+    "startUrl": "https://negarehparsian.com/",
+    "pagesCrawled": 24,
+    "pagesFailed": 1,
+    "summary": "Crawled 24 page(s) from https://negarehparsian.com/, 1 failed to fetch, and found 46 issue(s) across 7 categories.",
+    "missingMetaDescription": {
+      "count": 1,
+      "urls": [
+        "https://negarehparsian.com/?s="
+      ],
+      "truncated": false
+    },
+    "titleTooShort": {
+      "count": 1,
+      "urls": [
+        "https://negarehparsian.com/?s="
+      ],
+      "truncated": false
+    },
+    "multipleH1": {
+      "count": 10,
+      "urls": [
+        "https://negarehparsian.com/works/the-artworks-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/art-awards/the-awards-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/events/the-activities-and-exhibitions-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/press-coverage/the-press-and-media-coverage-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/about-mirnezami",
+        "https://negarehparsian.com/works/the-artworks-of-master-sara-mirnezami",
+        "https://negarehparsian.com/art-awards/the-awards-of-master-sara-mirnezami",
+        "https://negarehparsian.com/press-coverage/the-press-and-media-coverage-of-master-sara-mirnezami"
+      ],
+      "truncated": true
+    },
+    "imagesWithoutAlt": {
+      "count": 23,
+      "urls": [
+        "https://negarehparsian.com/",
+        "https://negarehparsian.com/fa",
+        "https://negarehparsian.com/de",
+        "https://negarehparsian.com/about-aghamiri",
+        "https://negarehparsian.com/works/the-artworks-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/art-awards/the-awards-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/events/the-activities-and-exhibitions-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/press-coverage/the-press-and-media-coverage-of-master-mostafa-aghamiri"
+      ],
+      "truncated": true
+    },
+    "missingCanonical": {
+      "count": 1,
+      "urls": [
+        "https://negarehparsian.com/?s="
+      ],
+      "truncated": false
+    },
+    "noJsonLd": {
+      "count": 9,
+      "urls": [
+        "https://negarehparsian.com/works/the-artworks-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/art-awards/the-awards-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/events/the-activities-and-exhibitions-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/press-coverage/the-press-and-media-coverage-of-master-mostafa-aghamiri",
+        "https://negarehparsian.com/works/the-artworks-of-master-sara-mirnezami",
+        "https://negarehparsian.com/art-awards/the-awards-of-master-sara-mirnezami",
+        "https://negarehparsian.com/press-coverage/the-press-and-media-coverage-of-master-sara-mirnezami",
+        "https://negarehparsian.com/fa/asar-ostadan/asar-ostad-mostafa-aghamiri"
+      ],
+      "truncated": true
+    },
+    "fetchErrors": {
+      "count": 1,
+      "urls": [
+        {
+          "url": "https://negarehparsian.com/works/works-of-mostafa-aghamiri",
+          "status": 404,
+          "foundOn": "https://negarehparsian.com/",
+          "error": null
+        }
+      ],
+      "truncated": false
+    }
+  }
+}

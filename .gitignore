@@ -3,3 +3,7 @@
 cursor-negarehparsian/.cursor/secrets/
 cursor-negarehparsian/.cursor/mcp/negareh-ops/node_modules/
 cursor-negarehparsian/.playwright-mcp/
+cursor-negarehparsian/.cursor/secrets/.env.seo
+cursor-negarehparsian/.cursor/secrets/gsc-credentials.json
+cursor-negarehparsian/.cursor/secrets/gsc-token.json
+cursor-negarehparsian/docs/seo-state/last-crawl-raw.json

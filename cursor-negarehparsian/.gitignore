@@ -1,8 +1,12 @@
 # Local secrets — never commit
 .cursor/secrets/.env.local
 .cursor/secrets/.env.baminu
+.cursor/secrets/.env.seo
 .cursor/secrets/.env.local.*.bak
 .cursor/secrets/*.local
+.cursor/secrets/gsc-credentials.json
+.cursor/secrets/gsc-token.json
+.cursor/secrets/*-token.json
 .env
 .env.local
 .env.*.local
@@ -22,3 +26,8 @@ Thumbs.db
 .cursor/rules-backup-*/
 .cursor/skills-backup-*/
 .cursor/skills-backup-clean-*/
+
+# SEO crawl artifacts (regenerate via seo-audit MCP)
+docs/seo-state/last-crawl-raw.json
+docs/seo-state/*.csv
+

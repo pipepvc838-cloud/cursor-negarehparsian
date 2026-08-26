@@ -122,7 +122,7 @@ Connect:
 
 Identify and fix meaningful orphan pages.
 
-Planning/drafting: `content-pillar-cluster` → `content-editorial`. Evidence: `search-console-seo`. Tech/schema: `technical-seo`. Router: `AGENTS.md`.
+Planning/drafting: `content-pillar-cluster` → `content-editorial`. Evidence: `search-console-seo` + `competitor-intel`. Tech/schema/crawl: `technical-seo` (`seo-audit` MCP). I18n: `seo-international`. State: `docs/seo-state/`. Router: `AGENTS.md`.
 
 ## Schema
 

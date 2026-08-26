@@ -15,6 +15,7 @@ WordPress multilingual art/education site: Enfold Child, WPML, Rank Math, LiteSp
 5. **No skill dumps** — do not paste skill bodies into replies or memory stores; path + compliance is enough.
 6. **Docs sparingly** — open only the single `docs/*.md` section needed; prefer skills for procedures.
 7. **Smallest evidence** — summaries over raw dumps; scoped URLs over site-wide crawls.
+8. **SEO evidence** — every SEO claim needs Evidence source (GSC / seo-audit / DataForSEO / Live) · Confidence · Owner · Action · Verify.
 
 ## Operating rule
 
@@ -35,9 +36,16 @@ Read-only default. Remote file/DB/API/SEO/WPML/Cloudflare/cache/auth/public muta
 
 ## MCP targets
 
+Ops:
 - `baminu` / `baminu.ir` → `negareh-ops-baminu`
 - `negarehparsian` / `negarehparsian.com` → `negareh-ops-negarehparsian`
 - Verify with `connection_status` before remote writes.
+
+SEO (creds in `.cursor/secrets/.env.seo` — see `.env.seo.example`):
+- `google-search-console` → `mcp-gsc` (read-only; extended tools on)
+- `seo-audit` → `mcp-seo-audit` (page audit, crawl, schema, CrUX if `CRUX_API_KEY`)
+- `dataforseo` → official DataForSEO MCP (SERP/keywords/backlinks)
+- Apify — optional research only when DataForSEO insufficient
 
 ## Skill Router
 
@@ -45,30 +53,33 @@ Skills path: `.cursor/skills/<name>/SKILL.md` (Cursor + Codex shared).
 
 | Signals / prefixes | Primary skill |
 |---|---|
-| `SEO:CLUSTER` · pillar/cluster · keyword tiers · زودبازده/دیر بازده/پر رقابت · internal-link plan · competitor content audit | `content-pillar-cluster` |
-| `SEO:WRITE` · write/edit article · Art Magazine · hub copy · thin rewrite | `content-editorial` |
-| `GSC:` · Search Console · CTR/position · quick wins · query opportunities | `search-console-seo` |
-| `SEO:TECH` · canonical/robots/sitemap/index · Rank Math schema/JSON-LD | `technical-seo` |
-| `UI:` · `UI-FIX:` · design/redesign · visual QA · RTL/responsive UI | `frontend-ui-ux` |
-| `WP:` · child theme · hooks · enqueue · PHP modules | `wordpress-dev` |
-| `API:` · WP REST · app-password content/meta ops | `wordpress-api-ops` |
-| `DEPLOY:` · FTP upload · pre-deploy · release QA · rollback | `deploy-release` |
-| `CF:` · Cloudflare DNS/WAF/cache/SSL/Workers | `cloudflare-safe-ops` |
-| `OPS:` · 5xx · cPanel · DB audit · Core Web Vitals · host diagnostics | `site-diagnostics` |
+| `SEO:CLUSTER` · pillar/cluster · keyword tiers · زودبازده/دیر بازده/پر رقابت · internal-link plan · Art Magazine planning | `content-pillar-cluster` |
+| `SEO:WRITE` · write/edit article · hub copy · thin rewrite | `content-editorial` |
+| `GSC:` · Search Console · CTR/position · quick wins · cannibalization | `search-console-seo` |
+| `SEO:TECH` · `SEO:CRAWL` · canonical/robots/sitemap/index · schema/JSON-LD · site crawl | `technical-seo` |
+| `SEO:COMP` · competitor SERP · keyword/backlink gap · why rivals rank | `competitor-intel` |
+| `SEO:I18N` · hreflang · WPML language SEO · EN/FA/DE targeting | `seo-international` |
+| `SEO:GEO` · AEO · AI Overviews · LLM citations | `seo-geo-aeo` |
+| `UI:` · `UI-FIX:` · design/redesign · visual QA | `frontend-ui-ux` |
+| `WP:` · child theme · hooks · enqueue | `wordpress-dev` |
+| `API:` · WP REST · app-password ops | `wordpress-api-ops` |
+| `DEPLOY:` · FTP · release QA · rollback | `deploy-release` |
+| `CF:` · Cloudflare | `cloudflare-safe-ops` |
+| `OPS:` · 5xx · cPanel · DB · Core Web Vitals host diagnostics | `site-diagnostics` |
 
-### Pipelines (sequential; load next only when prior step done)
+### Ranking pipeline (load next only when prior step done)
 
-- Content: `search-console-seo`? → `content-pillar-cluster` → `content-editorial` → `wordpress-api-ops`
-- Code ship: `wordpress-dev` / `frontend-ui-ux` → `deploy-release`
-- SEO tech: `technical-seo` (+ `search-console-seo` only if GSC evidence required)
+1. `technical-seo` → 2. `search-console-seo` → 3. `competitor-intel` → 4. `content-pillar-cluster` → 5. `content-editorial` → 6. `wordpress-api-ops` → verify (GSC inspect + CWV if keyed)
+
+State files: `docs/seo-state/content-map.md` · `last-crawl-summary.md` · `quick-wins.md`
 
 ### Absorbed (do not recreate)
 
-`keyword-cluster-topical-authority`, `internal-linking-seo`, `wordpress-content-seo`, `wordpress-seo-project-router`, `task-shortcuts`, `search-console-content-opportunities`, `rank-math-schema-audit`, `technical-seo-wordpress`, `frontend-design`, `web-design-guidelines`, `design-system-architect`, `professional-ui-ux-qa`, `wordpress-development`, `wordpress-hooks-architecture`, `wordpress-ftp-deployment`, `wordpress-release-qa`, `pre-deploy-check`, `core-web-vitals-wordpress`, `cpanel-wordpress-diagnostics`, `wp-toolkit-cpanel`, `wordpress-database-audit`, `wordpress-server-diagnostics` → merged into skills above. **Skip WooCommerce** (not in stack).
+Former zip SEO/UI/WP skills remain merged as before. Competitor deep-dive moved to `competitor-intel`. **Skip WooCommerce.**
 
 ## Docs (open only if needed)
 
-`docs/architecture.md` · `design-system.md` · `seo-baseline.md` · `environments.md` · `deployment.md` · `integrations.md`
+`docs/architecture.md` · `design-system.md` · `seo-baseline.md` · `seo-state/*` · `environments.md` · `deployment.md` · `integrations.md`
 
 ## Completion
 
