@@ -27,7 +27,11 @@
 
 ## SEO secrets
 
-Copy `.cursor/secrets/.env.seo.example` → `.env.seo` and add `gsc-credentials.json` (see `gsc-credentials.json.example`). Loader: `.cursor/mcp/bin/run-with-seo-env.mjs`.
+**Credential-free default:** only `seo-audit` is registered in `.cursor/mcp.json`.
+
+Optional GSC + DataForSEO: copy `.env.seo.example` → `.env.seo`, add `gsc-credentials.json`, then merge `.cursor/mcp.seo-paid.example.json` into `mcp.json` (and set Codex `enabled = true` for those servers).
+
+Loader: `.cursor/mcp/bin/run-with-seo-env.mjs`.
 
 ## Apify
 
@@ -37,4 +41,4 @@ Optional. Use only when DataForSEO is unavailable or JS-render is required (`com
 
 - Cursor: `.cursor/mcp.json`
 - Codex: `.codex/config.toml`
-- Servers: `negareh-ops*`, `google-search-console`, `seo-audit`, `dataforseo`
+- Servers: `negareh-ops*`, `seo-audit` (always); optional `google-search-console`, `dataforseo` via `mcp.seo-paid.example.json`

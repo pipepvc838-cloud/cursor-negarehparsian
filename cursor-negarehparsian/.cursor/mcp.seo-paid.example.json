@@ -1,0 +1,30 @@
+{
+  "_comment": "Optional paid/credential SEO MCPs. Merge into mcp.json only after .cursor/secrets/.env.seo + gsc-credentials.json exist.",
+  "mcpServers": {
+    "google-search-console": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.cursor/mcp/bin/run-with-seo-env.mjs",
+        "npx",
+        "-y",
+        "mcp-gsc@latest"
+      ],
+      "env": {
+        "GOOGLE_GSC_ENABLE_EXTENDED_TOOLS": "true",
+        "GOOGLE_GSC_ENABLE_WRITES": "false",
+        "GOOGLE_GSC_PROPERTY": "https://negarehparsian.com/"
+      }
+    },
+    "dataforseo": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.cursor/mcp/bin/run-with-seo-env.mjs",
+        "npx",
+        "-y",
+        "dataforseo-mcp-server@latest"
+      ]
+    }
+  }
+}

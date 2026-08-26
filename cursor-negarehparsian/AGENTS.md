@@ -41,11 +41,11 @@ Ops:
 - `negarehparsian` / `negarehparsian.com` → `negareh-ops-negarehparsian`
 - Verify with `connection_status` before remote writes.
 
-SEO (creds in `.cursor/secrets/.env.seo` — see `.env.seo.example`):
-- `google-search-console` → `mcp-gsc` (read-only; extended tools on)
-- `seo-audit` → `mcp-seo-audit` (page audit, crawl, schema, CrUX if `CRUX_API_KEY`)
-- `dataforseo` → official DataForSEO MCP (SERP/keywords/backlinks)
-- Apify — optional research only when DataForSEO insufficient
+SEO (creds optional — skipped secrets = credential-free path):
+- `seo-audit` → `mcp-seo-audit` (always on; page audit, crawl, schema; CrUX if `CRUX_API_KEY`)
+- `google-search-console` / `dataforseo` → **optional**; enable only after `.cursor/secrets/.env.seo` + `gsc-credentials.json` (see `.cursor/mcp.seo-paid.example.json` and Codex `enabled = true`)
+- Without GSC/DataForSEO: use `seo-audit` + Apify for competitor SERP; label evidence weak where metrics missing
+- Apify — research when DataForSEO unavailable
 
 ## Skill Router
 

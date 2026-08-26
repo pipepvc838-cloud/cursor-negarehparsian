@@ -1,0 +1,4 @@
+{
+  "name": "negarehparsian-cloud",
+  "install": "bash .cursor/install.sh"
+}

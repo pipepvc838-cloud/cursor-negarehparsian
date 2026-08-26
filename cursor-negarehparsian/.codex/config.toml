@@ -1,6 +1,5 @@
 # Project-local Codex configuration.
 # Loaded only when this repository is trusted by Codex.
-# Intentionally does not override model, provider, reasoning, approvals, or sandbox defaults.
 
 [mcp_servers."negareh-ops-baminu"]
 command = "node"
@@ -16,18 +15,7 @@ enabled = true
 startup_timeout_sec = 10
 tool_timeout_sec = 60
 
-# SEO stack — credentials from .cursor/secrets/.env.seo (see .env.seo.example)
-[mcp_servers."google-search-console"]
-command = "node"
-args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "mcp-gsc@latest"]
-enabled = true
-startup_timeout_sec = 45
-tool_timeout_sec = 120
-[mcp_servers."google-search-console".env]
-GOOGLE_GSC_ENABLE_EXTENDED_TOOLS = "true"
-GOOGLE_GSC_ENABLE_WRITES = "false"
-GOOGLE_GSC_PROPERTY = "https://negarehparsian.com/"
-
+# Always-on technical SEO (no credentials required)
 [mcp_servers."seo-audit"]
 command = "node"
 args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "mcp-seo-audit@latest"]
@@ -35,9 +23,21 @@ enabled = true
 startup_timeout_sec = 45
 tool_timeout_sec = 180
 
+# Optional — enable after filling .cursor/secrets/.env.seo + gsc-credentials.json
+[mcp_servers."google-search-console"]
+command = "node"
+args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "mcp-gsc@latest"]
+enabled = false
+startup_timeout_sec = 45
+tool_timeout_sec = 120
+[mcp_servers."google-search-console".env]
+GOOGLE_GSC_ENABLE_EXTENDED_TOOLS = "true"
+GOOGLE_GSC_ENABLE_WRITES = "false"
+GOOGLE_GSC_PROPERTY = "https://negarehparsian.com/"
+
 [mcp_servers."dataforseo"]
 command = "node"
 args = [".cursor/mcp/bin/run-with-seo-env.mjs", "npx", "-y", "dataforseo-mcp-server@latest"]
-enabled = true
+enabled = false
 startup_timeout_sec = 45
 tool_timeout_sec = 120

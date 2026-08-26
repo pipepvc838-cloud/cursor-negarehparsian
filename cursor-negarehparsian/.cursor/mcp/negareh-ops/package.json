@@ -1,0 +1,18 @@
+{
+  "name": "negareh-ops-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Negareh Parsian MCP — FTP + WordPress REST for negarehparsian.com",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test:connections": "node test-connections.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "basic-ftp": "^5.0.5",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  }
+}
