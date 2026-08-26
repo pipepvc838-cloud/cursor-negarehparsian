@@ -1,0 +1,17 @@
+# Project-local Codex configuration.
+# Loaded only when this repository is trusted by Codex.
+# Intentionally does not override model, provider, reasoning, approvals, or sandbox defaults.
+
+[mcp_servers."negareh-ops-baminu"]
+command = "node"
+args = [".cursor/mcp/negareh-ops/server.mjs", "--target=baminu"]
+enabled = true
+startup_timeout_sec = 10
+tool_timeout_sec = 60
+
+[mcp_servers."negareh-ops-negarehparsian"]
+command = "node"
+args = [".cursor/mcp/negareh-ops/server.mjs", "--target=negarehparsian"]
+enabled = true
+startup_timeout_sec = 10
+tool_timeout_sec = 60

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "negareh-ops": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.cursor/mcp/negareh-ops/server.mjs"
+      ],
+      "env": {
+        "NODE_NO_WARNINGS": "1"
+      }
+    }
+  }
+}
