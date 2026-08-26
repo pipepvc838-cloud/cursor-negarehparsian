@@ -1,0 +1,30 @@
+/*
+ * Negareh Parsian design tokens — sourced from Enfold desktop header + child theme.
+ *
+ * Enfold header menu: white text on transparent/glass bar over hero; boxed links use
+ * rgba(255,255,255,…) borders. Accent ink from theme options maps to #920d12 family.
+ * Mobile nav bar uses --np-nav-ink (#4a0709) in negareh-navigation.css.
+ */
+:root {
+	--np-brand: #920d12;
+	--np-brand-hover: #b4161d;
+	--np-brand-active: #5f0b11;
+	--np-brand-soft: #970f19;
+	--np-header-ink: #450609;
+	--np-nav-ink: #4a0709;
+	--np-ink: #241a1a;
+	--np-ink-muted: #746d73;
+	--np-ink-body: #4a4141;
+	--np-gold: #a47a32;
+	--np-gold-light: #dfb782;
+	--np-gold-pale: #e4c98d;
+	--np-surface: #f3f5f8;
+	--np-border-brand: rgba(146, 13, 18, 0.12);
+	--np-border-brand-mid: rgba(146, 13, 18, 0.16);
+	--np-border-brand-strong: rgba(146, 13, 18, 0.35);
+	--np-focus-ring: rgba(146, 13, 18, 0.3);
+	--np-font-base: 1rem;
+	--np-line-body: 1.5;
+	--np-line-heading: 1.2;
+	--np-touch-min: 2.75rem;
+}
