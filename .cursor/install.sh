@@ -15,9 +15,9 @@ else
   echo "[install] negareh-ops package.json missing; skip"
 fi
 
-# Warm npx cache for always-on seo-audit (stdio server; do not leave running)
-npm pack mcp-seo-audit@latest --pack-destination /tmp >/dev/null 2>&1 || true
-npx -y mcp-seo-audit@latest --version >/dev/null 2>&1 || true
+# Warm npx cache for always-on seo-audit (stdio server; close stdin so it can't block install)
+npm pack mcp-seo-audit@latest --pack-destination /tmp >/dev/null 2>&1 </dev/null || true
+npx -y mcp-seo-audit@latest --version >/dev/null 2>&1 </dev/null || true
 
 # Ensure empty SEO env file exists so the loader never crashes
 mkdir -p "$PKG/.cursor/secrets"
